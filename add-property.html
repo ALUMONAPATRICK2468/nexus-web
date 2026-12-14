@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="List your student accommodation on NEXUS and connect with students around UNIPORT.">
+    <title>Add Property | NEXUS</title>
+    <link rel="stylesheet" href="add-property.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="add-property.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+        <span>NEXUS<span class="brand-dot">.</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="top-nav" id="topNav">
+        <a href="marketplace.html"><i class="fa-solid fa-magnifying-glass"></i> Explore lodges</a>
+        <a href="landlord-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="auth.html" id="signOutLink"><i class="fa-solid fa-right-from-bracket"></i> Sign in</a>
+    </nav>
+</header>
+
+<div class="page-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-heading">LANDLORD MENU</div>
+
+        <a href="landlord-dashboard.html" class="sidebar-link">
+            <i class="fa-solid fa-chart-line"></i> Dashboard
+        </a>
+
+        <a href="add-property.html" class="sidebar-link active">
+            <i class="fa-solid fa-circle-plus"></i> Add a property
+        </a>
+
+        <a href="landlord-profile.html" class="sidebar-link">
+            <i class="fa-solid fa-user"></i> My profile
+        </a>
+
+        <a href="transactions.html" class="sidebar-link">
+            <i class="fa-solid fa-receipt"></i> Transactions
+        </a>
+
+        <a href="messages.html" class="sidebar-link">
+            <i class="fa-solid fa-message"></i> Messages
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon"><i class="fa-solid fa-headset"></i></div>
+                <h3>Need help?</h3>
+                <p>Get your accommodation listing ready for students.</p>
+                <a href="mailto:support@nexus.example">Contact support</a>
+            </div>
+
+            <a href="marketplace.html" class="sidebar-link">
+                <i class="fa-solid fa-arrow-left"></i> Back to marketplace
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="breadcrumb">
+            <a href="landlord-dashboard.html">Dashboard</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>Add property</span>
+        </div>
+
+        <section class="page-heading">
+            <div>
+                <span class="eyebrow">GROW WITH NEXUS</span>
+                <h1>List your property</h1>
+                <p>Share accurate accommodation details with students searching around UNIPORT.</p>
+            </div>
+
+            <div class="heading-icon">
+                <i class="fa-solid fa-house-circle-check"></i>
+            </div>
+        </section>
+
+        <div class="notice notice-info">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+                <strong>Before you begin</strong>
+                <p>Provide accurate information and clear photos. Your listing is not published by saving this form. Online submission and photo uploads will be enabled after the NEXUS database and storage are connected.</p>
+            </div>
+        </div>
+
+        <form id="propertyForm" novalidate>
+
+            <section class="form-card">
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h2>Basic information</h2>
+                        <p>Introduce the accommodation you want to list.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="propertyTitle">Property title <span>*</span></label>
+                        <input type="text" id="propertyTitle" name="title" maxlength="100"
+                               placeholder="e.g. Spacious self-contained room near UNIPORT" required>
+                        <small>Use a clear title that describes the accommodation.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="propertyType">Accommodation type <span>*</span></label>
+                        <select id="propertyType" name="type" required>
+                            <option value="">Select accommodation type</option>
+                            <option value="single-room">Single room</option>
+                            <option value="self-contained">Self-contained</option>
+                            <option value="shared-apartment">Shared apartment</option>
+                            <option value="one-bedroom">One-bedroom apartment</option>
+                            <option value="two-bedroom">Two-bedroom apartment</option>
+                            <option value="three-bedroom">Three-bedroom apartment</option>
+                            <option value="hostel">Hostel accommodation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="availability">Availability <span>*</span></label>
+                        <select id="availability" name="availability" required>
+                            <option value="">Select availability</option>
+                            <option value="available">Available now</option>
+                            <option value="upcoming">Available soon</option>
+                            <option value="occupied">Currently occupied</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Property description <span>*</span></label>
+                        <textarea id="description" name="description" rows="6"
+                                  minlength="30" maxlength="2500"
+                                  placeholder="Describe the room, surroundings, facilities, access roads and what makes this accommodation suitable for students."
+                                  required></textarea>
+                        <div class="field-footer">
+                            <small>Be specific and honest. Minimum 30 characters.</small>
+                            <small><span id="descriptionCount">0</span>/2500</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h2>Location details</h2>
+                        <p>Help students understand where the property is situated.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="location">Area <span>*</span></label>
+                        <select id="location" name="location" required>
+                            <option value="">Select area</option>
+                            <option value="Choba">Choba</option>
+                            <option value="Alakahia">Alakahia</option>
+                            <option value="Aluu">Aluu</option>
+                            <option value="Ozuoba">Ozuoba</option>
+                            <option value="Rumuokoro">Rumuokoro</option>
+                            <option value="Other">Other area</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="landmark">Nearby landmark</label>
+                        <input type="text" id="landmark" name="landmark" maxlength="120"
+                               placeholder="e.g. Near a main bus stop">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Property address <span>*</span></label>
+                        <input type="text" id="address" name="address" maxlength="250"
+                               placeholder="Enter the property's address or directions" required>
+                        <small>Only provide an address you are authorized to share. Public display rules will be configured before launch.</small>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <div class="section-heading">
+                    <span class="section-number">03</span>
+                    <div>
+                        <h2>Rent and room details</h2>
+                        <p>Make the price and accommodation features clear.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="annualRent">Annual rent (₦) <span>*</span></label>
+                        <div class="input-with-prefix">
+                            <span>₦</span>
+                            <input type="number" id="annualRent" name="annualRent"
+                                   min="1" max="1000000000" step="1"
+                                   placeholder="250000" required>
+                        </div>
+                        <small id="rentFormatted">Enter the yearly rent in naira.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="extraFees">Other mandatory fees (₦)</label>
+                        <div class="input-with-prefix">
+                            <span>₦</span>
+                            <input type="number" id="extraFees" name="extraFees"
+                                   min="0" max="1000000000" step="1" placeholder="0">
+                        </div>
+                        <small>Enter the total of known additional mandatory fees, if any.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bedrooms">Bedrooms / rooms <span>*</span></label>
+                        <select id="bedrooms" name="bedrooms" required>
+                            <option value="">Select number</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5 or more</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bathrooms">Bathrooms / toilets <span>*</span></label>
+                        <select id="bathrooms" name="bathrooms" required>
+                            <option value="">Select number</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4 or more</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="furnishing">Furnishing <span>*</span></label>
+                        <select id="furnishing" name="furnishing" required>
+                            <option value="">Select furnishing</option>
+                            <option value="unfurnished">Unfurnished</option>
+                            <option value="part-furnished">Partly furnished</option>
+                            <option value="furnished">Fully furnished</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="availableDate">Available from</label>
+                        <input type="date" id="availableDate" name="availableDate">
+                    </div>
+                </div>
+
+                <div class="subsection-heading">
+                    <h3>Facilities and amenities</h3>
+                    <p>Select only facilities that the property actually has.</p>
+                </div>
+
+                <div class="amenities-grid">
+                    <label class="amenity-option">
+                        <input type="checkbox" name="amenities" value="Water supply">
+                        <span><i class="fa-solid fa-droplet"></i> Water supply</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="amenities" value="Electricity">
+                        <span><i class="fa-solid fa-bolt"></i> Electricity</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="amenities" value="Private bathroom">
+                        <span><i class="fa-solid fa-shower"></i> Private bathroom</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="amenities" value="Kitchen">
+                        <span><i class="fa-solid fa-utensils"></i> Kitchen</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="amenities" value="Security">
+                        <span><i class="fa-solid fa-shield-halved"></i> Security</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="amenities" value="Parking">
+                        <span><i class="fa-solid fa-car"></i> Parking</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="amenities" value="Internet access">
+                        <span><i class="fa-solid fa-wifi"></i> Internet access</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="amenities" value="Good road access">
+                        <span><i class="fa-solid fa-road"></i> Good road access</span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="form-card">
+                <div class="section-heading">
+                    <span class="section-number">04</span>
+                    <div>
+                        <h2>Property photos</h2>
+                        <p>Give students a clearer view of the accommodation.</p>
+                    </div>
+                </div>
+
+                <div class="upload-box" id="uploadBox">
+                    <input type="file" id="propertyPhotos" name="photos"
+                           accept="image/jpeg,image/png,image/webp" multiple hidden>
+
+                    <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                    <h3>Upload property photos</h3>
+                    <p>Choose clear images of the room, bathroom, kitchen and exterior.</p>
+                    <button type="button" class="btn btn-outline" id="choosePhotos">
+                        <i class="fa-solid fa-image"></i> Choose photos
+                    </button>
+                    <small>JPG, PNG or WEBP · Up to 6 photos · Maximum 5 MB each</small>
+                </div>
+
+                <div class="photo-status" id="photoStatus" aria-live="polite"></div>
+                <div class="photo-grid" id="photoPreview"></div>
+
+                <p class="privacy-note">
+                    <i class="fa-solid fa-lock"></i>
+                    Photo previews are shown in your browser. They are not uploaded to NEXUS yet.
+                </p>
+            </section>
+
+            <section class="form-card">
+                <div class="section-heading">
+                    <span class="section-number">05</span>
+                    <div>
+                        <h2>Review and save</h2>
+                        <p>Check the information before saving your draft.</p>
+                    </div>
+                </div>
+
+                <div class="review-summary">
+                    <div class="review-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                    <div>
+                        <h3>Accuracy matters</h3>
+                        <p>Incorrect prices, misleading photos or unavailable accommodation can undermine student trust. Confirm that you are authorized to list this property.</p>
+                    </div>
+                </div>
+
+                <label class="checkbox-row" for="confirmAccuracy">
+                    <input type="checkbox" id="confirmAccuracy" required>
+                    <span>I confirm that the information is accurate and that I am authorized to list this property. <strong>*</strong></span>
+                </label>
+
+                <div class="form-message" id="formMessage" role="status" aria-live="polite"></div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-light" id="clearDraft">
+                        <i class="fa-solid fa-rotate-left"></i> Clear form
+                    </button>
+
+                    <button type="button" class="btn btn-outline" id="saveDraft">
+                        <i class="fa-solid fa-floppy-disk"></i> Save draft
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-paper-plane"></i> Validate listing
+                    </button>
+                </div>
+
+                <p class="submission-note">
+                    Saving a draft stores text details in this browser only. Validating a listing does not publish it or submit it to an administrator.
+                </p>
+            </section>
+
+        </form>
+
+        <footer class="page-footer">
+            <p>&copy; <span id="currentYear"></span> NEXUS. Built to make student accommodation easier.</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

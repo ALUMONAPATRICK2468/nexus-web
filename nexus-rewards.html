@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta
+    name="description"
+    content="Explore NEXUS rewards and learn how students and landlords can qualify for referral cash rewards."
+  >
+
+  <title>NEXUS Rewards | NEXUS</title>
+
+  <link rel="stylesheet" href="nexus-rewards.css">
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+</head>
+
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+
+    <a href="index.html" class="brand" aria-label="NEXUS home">
+      <span class="brand-icon">
+        <i class="fa-solid fa-house-chimney"></i>
+      </span>
+      <span>NEXUS</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="topNav"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="top-nav" id="topNav">
+      <a href="index.html">Home</a>
+      <a href="marketplace.html">Explore Lodges</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="auth.html" class="nav-login">Sign In</a>
+    </nav>
+
+  </header>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-user">
+        <div class="avatar" id="userAvatar">N</div>
+
+        <div class="sidebar-user-info">
+          <strong id="userName">NEXUS Member</strong>
+          <span>Student account</span>
+        </div>
+      </div>
+
+      <p class="sidebar-label">MAIN MENU</p>
+
+      <nav class="sidebar-nav" aria-label="Dashboard navigation">
+
+        <a href="dashboard.html">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="marketplace.html">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Explore Lodges</span>
+        </a>
+
+        <a href="student-profile.html">
+          <i class="fa-solid fa-user"></i>
+          <span>My Profile</span>
+        </a>
+
+        <a href="favorites.html">
+          <i class="fa-regular fa-heart"></i>
+          <span>Saved Properties</span>
+        </a>
+
+        <a href="token-wallet.html">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Token Wallet</span>
+        </a>
+
+        <a href="nexus-rewards.html" class="active" aria-current="page">
+          <i class="fa-solid fa-gift"></i>
+          <span>NEXUS Rewards</span>
+        </a>
+
+        <a href="transactions.html">
+          <i class="fa-solid fa-receipt"></i>
+          <span>Transactions</span>
+        </a>
+
+        <a href="notifications.html">
+          <i class="fa-regular fa-bell"></i>
+          <span>Notifications</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <a href="messages.html">
+          <i class="fa-regular fa-message"></i>
+          <span>Messages</span>
+        </a>
+
+        <button type="button" id="signOutButton">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- PAGE HEADING -->
+      <section class="page-heading">
+
+        <div>
+          <p class="eyebrow">MORE VALUE WITH NEXUS</p>
+
+          <h1>NEXUS Rewards <span aria-hidden="true">🎁</span></h1>
+
+          <p class="page-description">
+            Help grow a trusted accommodation community and discover
+            how eligible referrals can earn cash rewards.
+          </p>
+        </div>
+
+        <a href="token-wallet.html" class="btn btn-primary">
+          <i class="fa-solid fa-wallet"></i>
+          View Token Wallet
+        </a>
+
+      </section>
+
+      <!-- PROGRAM STATUS -->
+      <section class="launch-notice" aria-labelledby="programStatusTitle">
+
+        <div class="notice-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <div class="notice-content">
+          <div class="notice-heading">
+            <strong id="programStatusTitle">
+              Rewards program is not active yet
+            </strong>
+
+            <span class="status-badge status-pending">
+              <span class="status-dot"></span>
+              Preview mode
+            </span>
+          </div>
+
+          <p>
+            The reward amounts and qualifying milestones below show the
+            intended NEXUS referral program. Referral tracking, eligibility
+            verification, and reward payouts will become available only after
+            the required backend systems are implemented.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- HERO -->
+      <section class="rewards-hero">
+
+        <div class="hero-content">
+
+          <span class="hero-tag">
+            <i class="fa-solid fa-sparkles"></i>
+            THE NEXUS COMMUNITY
+          </span>
+
+          <h2>
+            Good connections.
+            <br>
+            <span>Real opportunities.</span>
+          </h2>
+
+          <p>
+            Connect students with accommodation opportunities and help
+            landlords reach students looking for a place to live.
+            Eligible referrals can qualify for cash rewards under the
+            intended program rules.
+          </p>
+
+          <div class="hero-actions">
+
+            <a href="#referral-rewards" class="btn btn-light">
+              Explore Cash Rewards
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="referral-details.html" class="btn btn-outline-light">
+              Full Referral Rules
+            </a>
+
+          </div>
+
+          <p class="hero-disclaimer">
+            <i class="fa-solid fa-circle-info"></i>
+            Rewards are planned, not currently payable.
+          </p>
+
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+
+          <div class="art-circle circle-one"></div>
+          <div class="art-circle circle-two"></div>
+
+          <div class="gift-box">
+            <div class="gift-lid"></div>
+            <div class="gift-ribbon"></div>
+            <i class="fa-solid fa-star"></i>
+          </div>
+
+          <div class="floating-icon floating-one">
+            <i class="fa-solid fa-money-bill-wave"></i>
+          </div>
+
+          <div class="floating-icon floating-two">
+            <i class="fa-solid fa-users"></i>
+          </div>
+
+          <div class="floating-icon floating-three">
+            <i class="fa-solid fa-house"></i>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- REWARD SUMMARY -->
+      <section class="summary-grid" aria-label="Rewards account summary">
+
+        <article class="summary-card">
+
+          <div class="summary-icon purple">
+            <i class="fa-solid fa-money-bill-wave"></i>
+          </div>
+
+          <div class="summary-details">
+            <p>Cash Rewards Paid</p>
+            <h3 id="rewardsEarned">—</h3>
+            <span>Unavailable in preview mode</span>
+          </div>
+
+        </article>
+
+        <article class="summary-card">
+
+          <div class="summary-icon teal">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+
+          <div class="summary-details">
+            <p>Qualified Referrals</p>
+            <h3 id="successfulReferrals">—</h3>
+            <span>Verified records not connected</span>
+          </div>
+
+        </article>
+
+        <article class="summary-card">
+
+          <div class="summary-icon orange">
+            <i class="fa-solid fa-gift"></i>
+          </div>
+
+          <div class="summary-details">
+            <p>Active Reward Offers</p>
+            <h3 id="availableOffers">0</h3>
+            <span>No active offers at this time</span>
+          </div>
+
+        </article>
+
+      </section>
+
+      <!-- REFERRAL REWARDS -->
+      <section class="section-block" id="referral-rewards">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">INTENDED REWARD STRUCTURE</p>
+            <h2>Referral cash rewards</h2>
+
+            <p>
+              The planned rewards depend on verified actions, not simply
+              creating an account or sharing a link.
+            </p>
+          </div>
+
+          <a href="referral-details.html" class="text-link">
+            All referral rules
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="reward-grid">
+
+          <!-- STUDENT REFERRAL -->
+          <article class="reward-card student-reward">
+
+            <div class="reward-card-top">
+
+              <div class="reward-icon">
+                <i class="fa-solid fa-user-graduate"></i>
+              </div>
+
+              <span class="reward-type">Student referral</span>
+
+            </div>
+
+            <p class="reward-label">Planned cash reward</p>
+
+            <h3 class="reward-amount">₦2,000</h3>
+
+            <h4>Refer a student</h4>
+
+            <p class="reward-description">
+              Earn the planned reward when the student you referred
+              completes a verified, successful NEXUS token purchase.
+            </p>
+
+            <div class="reward-condition">
+
+              <i class="fa-solid fa-circle-check"></i>
+
+              <p>
+                <strong>Qualifying milestone</strong>
+                <span>
+                  A verified successful token purchase by the referred student.
+                </span>
+              </p>
+
+            </div>
+
+            <div class="reward-condition reward-condition-muted">
+
+              <i class="fa-solid fa-circle-xmark"></i>
+
+              <p>
+                <strong>What does not qualify?</strong>
+                <span>
+                  Registration alone or an unverified purchase.
+                </span>
+              </p>
+
+            </div>
+
+            <a href="referral-details.html" class="reward-link">
+              View student referral rules
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          </article>
+
+          <!-- LANDLORD REFERRAL -->
+          <article class="reward-card landlord-reward">
+
+            <div class="reward-card-top">
+
+              <div class="reward-icon">
+                <i class="fa-solid fa-house-circle-check"></i>
+              </div>
+
+              <span class="reward-type">Landlord referral</span>
+
+            </div>
+
+            <p class="reward-label">Planned cash reward</p>
+
+            <h3 class="reward-amount">₦6,000</h3>
+
+            <h4>Refer a landlord</h4>
+
+            <p class="reward-description">
+              Earn the planned reward when three distinct properties
+              belonging to the referred landlord each complete a
+              verified accommodation transaction.
+            </p>
+
+            <div class="reward-condition">
+
+              <i class="fa-solid fa-circle-check"></i>
+
+              <p>
+                <strong>Qualifying milestone</strong>
+                <span>
+                  Three different properties, each with a verified
+                  accommodation transaction.
+                </span>
+              </p>
+
+            </div>
+
+            <div class="reward-condition reward-condition-muted">
+
+              <i class="fa-solid fa-circle-xmark"></i>
+
+              <p>
+                <strong>What does not qualify?</strong>
+                <span>
+                  Listings alone, student property unlocks, or three
+                  transactions involving only one property.
+                </span>
+              </p>
+
+            </div>
+
+            <a href="referral-details.html" class="reward-link">
+              View landlord referral rules
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          </article>
+
+        </div>
+
+        <div class="reward-note">
+
+          <span class="reward-note-icon">
+            <i class="fa-solid fa-circle-info"></i>
+          </span>
+
+          <p>
+            <strong>Important:</strong>
+            These are intended cash rewards, not NEXUS tokens.
+            Each qualifying referral reward is intended to be paid once
+            after the relevant milestone is verified. Tracking and payouts
+            are not yet active, and the payout method has not been finalized.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="section-block">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">HOW QUALIFICATION IS PLANNED</p>
+            <h2>From referral to reward</h2>
+
+            <p>
+              A referral must be attributed correctly and meet its
+              specific verified milestone.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="steps-grid">
+
+          <article class="step-card">
+
+            <div class="step-number">01</div>
+
+            <div class="step-icon">
+              <i class="fa-solid fa-share-nodes"></i>
+            </div>
+
+            <h3>Refer someone</h3>
+
+            <p>
+              The referral must be properly recorded when the person
+              registers. Simply sharing the website does not establish
+              a tracked referral.
+            </p>
+
+          </article>
+
+          <article class="step-card">
+
+            <div class="step-number">02</div>
+
+            <div class="step-icon">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+
+            <h3>Meet the milestone</h3>
+
+            <p>
+              The referred student must make a verified successful token
+              purchase, or the referred landlord must reach the
+              three-property transaction milestone.
+            </p>
+
+          </article>
+
+          <article class="step-card">
+
+            <div class="step-number">03</div>
+
+            <div class="step-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <h3>Verify the reward</h3>
+
+            <p>
+              The backend must verify eligibility, prevent duplicate
+              claims, and record the reward before any payout can occur.
+            </p>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- OTHER PARTICIPATION -->
+      <section class="section-block">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">BE PART OF THE COMMUNITY</p>
+            <h2>Explore NEXUS</h2>
+
+            <p>
+              You can explore the platform while the rewards feature
+              is being prepared.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="opportunities-grid">
+
+          <article class="opportunity-card">
+
+            <div class="opportunity-icon teal">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <span class="status-badge status-available">Explore</span>
+
+            <h3>Find accommodation</h3>
+
+            <p>
+              Explore available student accommodation listings and
+              learn more about the properties on NEXUS.
+            </p>
+
+            <a href="marketplace.html" class="card-link">
+              Explore lodges
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          </article>
+
+          <article class="opportunity-card">
+
+            <div class="opportunity-icon purple">
+              <i class="fa-solid fa-user-group"></i>
+            </div>
+
+            <span class="status-badge">Referral preview</span>
+
+            <h3>Understand referrals</h3>
+
+            <p>
+              Read the student and landlord qualification rules
+              before the referral system becomes available.
+            </p>
+
+            <a href="referral-details.html" class="card-link">
+              Read referral details
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          </article>
+
+          <article class="opportunity-card">
+
+            <div class="opportunity-icon orange">
+              <i class="fa-solid fa-bell"></i>
+            </div>
+
+            <span class="status-badge">Stay informed</span>
+
+            <h3>Platform updates</h3>
+
+            <p>
+              Check the notifications area for platform updates
+              when notifications are supported by your account.
+            </p>
+
+            <a href="notifications.html" class="card-link">
+              View notifications
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- REWARD HISTORY -->
+      <section class="section-block">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">YOUR ACCOUNT</p>
+            <h2>Rewards history</h2>
+
+            <p>
+              Verified reward and payout records will appear here
+              once the reward system is connected.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="history-panel">
+
+          <div class="history-empty-icon">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+
+          <span class="history-status">
+            <i class="fa-solid fa-lock"></i>
+            History unavailable
+          </span>
+
+          <h3>Reward history is not connected yet</h3>
+
+          <p>
+            This page does not currently retrieve verified referral
+            records or payout history. No reward has been generated
+            by viewing or sharing this page.
+          </p>
+
+          <a href="referral-details.html" class="btn btn-secondary">
+            Review referral rules
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-panel">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">GOOD TO KNOW</p>
+            <h2>Frequently asked questions</h2>
+          </div>
+
+        </div>
+
+        <details>
+          <summary>Are NEXUS referral rewards active now?</summary>
+
+          <p>
+            No. The amounts and qualifying milestones shown here describe
+            the intended program. Referral attribution, milestone
+            verification, and payouts require a working backend and
+            are not active on this preview page.
+          </p>
+        </details>
+
+        <details>
+          <summary>How much is the student referral reward?</summary>
+
+          <p>
+            The intended student referral reward is ₦2,000 in cash.
+            It qualifies only after the referred student completes
+            a verified successful NEXUS token purchase. Registration
+            alone does not qualify.
+          </p>
+        </details>
+
+        <details>
+          <summary>How much is the landlord referral reward?</summary>
+
+          <p>
+            The intended landlord referral reward is ₦6,000 in cash.
+            It qualifies when three distinct properties belonging to
+            the referred landlord each complete a verified accommodation
+            transaction. Listings alone, student property unlocks, and
+            multiple transactions on just one property do not qualify.
+            The reward is intended to be paid once when the milestone
+            is reached and verified.
+          </p>
+        </details>
+
+        <details>
+          <summary>Are referral cash rewards the same as NEXUS tokens?</summary>
+
+          <p>
+            No. Referral rewards are intended as cash payouts and are
+            separate from the NEXUS token wallet. They should not be
+            recorded or presented as tokens.
+          </p>
+        </details>
+
+        <details>
+          <summary>Does sharing my website link count as a referral?</summary>
+
+          <p>
+            Not by itself. The referral must be attributed to the
+            original referrer when the referred person registers.
+            A live referral link and tracking system must be implemented
+            before referrals can be tracked reliably.
+          <
+            
+            A live referral link and tracking system must be implemented
+            before referrals can be tracked reliably.
+          </p>
+        </details>
+
+        <details>
+          <summary>When will a referral reward be paid?</summary>
+
+          <p>
+            The intended process is to verify the qualifying milestone
+            first, record the reward securely, and then process the
+            approved cash payout. The payout method and timeline have
+            not yet been finalized.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I earn the landlord reward from one property?</summary>
+
+          <p>
+            No. The intended landlord reward requires three distinct
+            properties belonging to the referred landlord. Each property
+            must complete its own verified accommodation transaction.
+          </p>
+        </details>
+
+      </section>
+
+      <!-- FINAL CALL TO ACTION -->
+      <section class="rewards-cta">
+
+        <div class="rewards-cta-icon">
+          <i class="fa-solid fa-house-chimney"></i>
+        </div>
+
+        <div class="rewards-cta-content">
+
+          <p class="eyebrow">YOUR NEXT STEP</p>
+
+          <h2>Be part of the NEXUS community.</h2>
+
+          <p>
+            Explore accommodation, manage your account, and stay informed
+            as more NEXUS features become available.
+          </p>
+
+        </div>
+
+        <a href="marketplace.html" class="btn btn-primary">
+          Explore NEXUS
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="dashboard-footer">
+
+        <p>
+          &copy; <span data-current-year></span> NEXUS.
+          All rights reserved.
+        </p>
+
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="marketplace.html">Explore Lodges</a>
+          <a href="referral-details.html">Referral Rules</a>
+        </div>
+
+      </footer>
+
+    </main>
+
+  </div>
+
+  <!-- PAGE JAVASCRIPT -->
+  <script src="nexus-rewards.js" defer></script>
+
+</body>
+</html>

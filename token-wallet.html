@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Buy NEXUS tokens, manage your balance, and unlock student accommodation details.">
+
+  <title>Token Wallet | NEXUS</title>
+
+  <link rel="stylesheet" href="token-wallet.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <a href="index.html" class="brand" aria-label="NEXUS Home">
+      <span class="brand-icon">
+        <i class="fa-solid fa-house-chimney"></i>
+      </span>
+      <span>NEXUS</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="topNav"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="top-nav" id="topNav">
+      <a href="index.html">Home</a>
+      <a href="marketplace.html">Explore Properties</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="auth.html" class="nav-login">Sign In</a>
+    </nav>
+  </header>
+
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-user">
+        <div class="avatar" id="userAvatar">N</div>
+
+        <div class="sidebar-user-info">
+          <strong id="userName">NEXUS Member</strong>
+          <span>Student account</span>
+        </div>
+      </div>
+
+      <p class="sidebar-label">MAIN MENU</p>
+
+      <nav class="sidebar-nav">
+
+        <a href="dashboard.html">
+          <i class="fa-solid fa-gauge-high"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="marketplace.html">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span>Explore Properties</span>
+        </a>
+
+        <a href="student-profile.html">
+          <i class="fa-solid fa-user"></i>
+          <span>My Profile</span>
+        </a>
+
+        <a href="favorites.html">
+          <i class="fa-regular fa-heart"></i>
+          <span>Saved Properties</span>
+        </a>
+
+        <a href="token-wallet.html" class="active" aria-current="page">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Token Wallet</span>
+        </a>
+
+        <a href="nexus-rewards.html">
+          <i class="fa-solid fa-gift"></i>
+          <span>NEXUS Rewards</span>
+        </a>
+
+        <a href="transactions.html">
+          <i class="fa-solid fa-receipt"></i>
+          <span>Transactions</span>
+        </a>
+
+        <a href="notifications.html">
+          <i class="fa-regular fa-bell"></i>
+          <span>Notifications</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <a href="messages.html">
+          <i class="fa-regular fa-message"></i>
+          <span>Messages</span>
+        </a>
+
+        <button type="button" id="signOutButton">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </button>
+
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- PAGE HEADING -->
+      <section class="page-heading">
+
+        <div>
+          <p class="eyebrow">YOUR NEXUS ACCOUNT</p>
+
+          <h1>Token Wallet</h1>
+
+          <p class="page-description">
+            Buy tokens, track your balance, and unlock the property details
+            you need to find your next home.
+          </p>
+        </div>
+
+        <a href="marketplace.html" class="btn btn-primary">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Explore Properties
+        </a>
+
+      </section>
+
+      <!-- PREVIEW NOTICE -->
+      <section class="preview-notice" id="previewNotice">
+
+        <div class="notice-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <div>
+          <strong>Wallet preview mode</strong>
+
+          <p>
+            This wallet is not yet connected to the secure NEXUS backend.
+            Token purchases and balance changes are currently disabled.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- WALLET HERO -->
+      <section class="wallet-hero">
+
+        <div class="wallet-hero-content">
+
+          <span class="wallet-label">
+            <i class="fa-solid fa-wallet"></i>
+            AVAILABLE TOKENS
+          </span>
+
+          <div class="balance-line">
+            <h2 id="availableBalance">0</h2>
+            <span>tokens</span>
+          </div>
+
+          <p class="balance-description">
+            Tokens available to unlock property details.
+          </p>
+
+          <div class="wallet-hero-actions">
+
+            <a href="#buyTokens" class="btn btn-light">
+              <i class="fa-solid fa-plus"></i>
+              Buy Tokens
+            </a>
+
+            <a href="marketplace.html" class="btn btn-outline-light">
+              <i class="fa-solid fa-house"></i>
+              Find a Property
+            </a>
+
+          </div>
+
+        </div>
+
+        <div class="wallet-illustration" aria-hidden="true">
+
+          <div class="wallet-orbit orbit-one"></div>
+          <div class="wallet-orbit orbit-two"></div>
+
+          <div class="wallet-coin">
+            <i class="fa-solid fa-house-chimney"></i>
+            <span>NEXUS</span>
+            <strong>TOKEN</strong>
+          </div>
+
+          <div class="floating-token floating-token-one">
+            <i class="fa-solid fa-key"></i>
+          </div>
+
+          <div class="floating-token floating-token-two">
+            <i class="fa-solid fa-coins"></i>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- WALLET SUMMARY -->
+      <section class="stats-grid" aria-label="Wallet summary">
+
+        <article class="stat-card">
+
+          <div class="stat-icon purchased-icon">
+            <i class="fa-solid fa-cart-shopping"></i>
+          </div>
+
+          <div>
+            <p>Total Purchased</p>
+            <h3 id="totalPurchased">0 tokens</h3>
+            <span>Confirmed purchases</span>
+          </div>
+
+        </article>
+
+        <article class="stat-card">
+
+          <div class="stat-icon spent-icon">
+            <i class="fa-solid fa-key"></i>
+          </div>
+
+          <div>
+            <p>Total Spent</p>
+            <h3 id="totalSpent">0 tokens</h3>
+            <span>Property unlocks</span>
+          </div>
+
+        </article>
+
+        <article class="stat-card">
+
+          <div class="stat-icon activity-icon">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+
+          <div>
+            <p>Wallet Activity</p>
+            <h3 id="activityCount">0</h3>
+            <span>Recorded wallet entries</span>
+          </div>
+
+        </article>
+
+      </section>
+
+      <!-- BUY TOKENS -->
+      <section class="panel purchase-panel" id="buyTokens">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">FUND YOUR ACCESS</p>
+            <h2>Buy NEXUS Tokens</h2>
+
+            <p>
+              Purchase tokens to unlock protected details of properties
+              listed on the NEXUS marketplace.
+            </p>
+          </div>
+
+          <div class="unit-price">
+            <span>Price per token</span>
+            <strong>₦5,000</strong>
+          </div>
+
+        </div>
+
+        <div class="purchase-rule">
+          <i class="fa-solid fa-circle-info"></i>
+
+          <p>
+            The minimum purchase is <strong>2 tokens (₦10,000)</strong>
+            per transaction.
+          </p>
+        </div>
+
+        <div class="package-grid">
+
+          <article class="package-card">
+
+            <div class="package-icon">
+              <i class="fa-solid fa-coins"></i>
+            </div>
+
+            <h3>2 Tokens</h3>
+            <p class="package-description">Starter package</p>
+
+            <div class="package-price">₦10,000</div>
+
+            <ul>
+              <li>
+                <i class="fa-solid fa-check"></i>
+                2 property unlocks
+              </li>
+
+              <li>
+                <i class="fa-solid fa-check"></i>
+                Pay ₦5,000 per token
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-package"
+              data-token-quantity="2"
+            >
+              Select Package
+            </button>
+
+          </article>
+
+          <article class="package-card package-featured">
+
+            <span class="popular-badge">MORE ACCESS</span>
+
+            <div class="package-icon">
+              <i class="fa-solid fa-house-chimney"></i>
+            </div>
+
+            <h3>3 Tokens</h3>
+            <p class="package-description">Explore more options</p>
+
+            <div class="package-price">₦15,000</div>
+
+            <ul>
+              <li>
+                <i class="fa-solid fa-check"></i>
+                3 property unlocks
+              </li>
+
+              <li>
+                <i class="fa-solid fa-check"></i>
+                No extra token fees
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-package"
+              data-token-quantity="3"
+            >
+              Select Package
+            </button>
+
+          </article>
+
+          <article class="package-card">
+
+            <div class="package-icon">
+              <i class="fa-solid fa-key"></i>
+            </div>
+
+            <h3>5 Tokens</h3>
+            <p class="package-description">Extended access</p>
+
+            <div class="package-price">₦25,000</div>
+
+            <ul>
+              <li>
+                <i class="fa-solid fa-check"></i>
+                5 property unlocks
+              </li>
+
+              <li>
+                <i class="fa-solid fa-check"></i>
+                Same unit price
+              </li>
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn-package"
+              data-token-quantity="5"
+            >
+              Select Package
+            </button>
+
+          </article>
+
+        </div>
+
+        <!-- PURCHASE SUMMARY -->
+        <div class="purchase-summary" id="purchaseSummary" hidden>
+
+          <div>
+            <span>Selected package</span>
+            <strong id="selectedQuantity">2 tokens</strong>
+          </div>
+
+          <div>
+            <span>Total payment</span>
+            <strong id="selectedPrice">₦10,000</strong>
+          </div>
+
+          <p class="purchase-preview-message">
+            Payment is unavailable until the secure payment integration
+            is connected.
+          </p>
+
+          <button
+            type="button"
+            class="btn btn-primary purchase-confirm-button"
+            id="confirmPurchaseButton"
+            disabled
+          >
+            <i class="fa-solid fa-lock"></i>
+            Payments Not Yet Available
+          </button>
+
+        </div>
+
+      </section>
+
+      <!-- HOW TO USE TOKENS -->
+      <section class="panel how-it-works">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">SIMPLE AND TRANSPARENT</p>
+            <h2>How Your Tokens Work</h2>
+
+            <p>
+              Your tokens give you access to protected property information.
+            </p>
+          </div>
+
+        </div>
+
+        <div class="steps-grid">
+
+          <article class="step-card">
+
+            <span class="step-number">01</span>
+
+            <div class="step-icon">
+              <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+
+            <h3>Buy Tokens</h3>
+
+            <p>
+              Purchase at least two tokens at ₦5,000 each through the
+              approved payment system.
+            </p>
+
+          </article>
+
+          <article class="step-card">
+
+            <span class="step-number">02</span>
+
+            <div class="step-icon">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+
+            <h3>Explore Properties</h3>
+
+            <p>
+              Browse available accommodation listings and choose a
+              property that interests you.
+            </p>
+
+          </article>
+
+          <article class="step-card">
+
+            <span class="step-number">03</span>
+
+            <div class="step-icon">
+              <i class="fa-solid fa-key"></i>
+            </div>
+
+            <h3>Unlock Details</h3>
+
+            <p>
+              Spend one token to unlock a property's protected details.
+            </p>
+
+          </article>
+
+          <article class="step-card">
+
+            <span class="step-number">04</span>
+
+            <div class="step-icon">
+              <i class="fa-solid fa-rotate"></i>
+            </div>
+
+            <h3>Return Anytime</h3>
+
+            <p>
+              Revisit a property you have already unlocked without paying
+              another token for the same property.
+            </p>
+
+          </article>
+
+        </div>
+
+        <div class="important-note">
+
+          <i class="fa-solid fa-circle-info"></i>
+
+          <p>
+            <strong>Remember:</strong> A token unlocks protected property
+            information. It does not pay the landlord's rent or guarantee
+            that you will secure the accommodation.
+          </p>
+
+        </div>
+
+      </section>
+
+      <!-- WALLET ACTIVITY -->
+      <section class="panel activity-panel">
+
+        <div class="section-heading activity-heading">
+
+          <div>
+            <p class="eyebrow">YOUR RECORDS</p>
+            <h2>Recent Wallet Activity</h2>
+
+            <p>
+              Review your confirmed token purchases and property unlocks.
+            </p>
+          </div>
+
+          <a href="transactions.html" class="text-link">
+            All Transactions
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </div>
+
+        <div class="activity-table-wrapper">
+
+          <table class="activity-table">
+
+            <thead>
+              <tr>
+                <th scope="col">Activity</th>
+                <th scope="col">Date</th>
+                <th scope="col">Tokens</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="activityTableBody">
+
+              <tr class="empty-row">
+                <td colspan="4">
+
+                  <div class="empty-state">
+
+                    <div class="empty-icon">
+                      <i class="fa-solid fa-receipt"></i>
+                    </div>
+
+                    <h3>No wallet activity yet</h3>
+
+                    <p>
+                      Your confirmed purchases and token usage will appear
+                      here after the wallet backend is connected.
+                    </p>
+
+                  </div>
+
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+      <!-- WALLET FAQ -->
+      <section class="panel wallet-faq">
+
+        <div class="section-heading">
+
+          <div>
+            <p class="eyebrow">NEED HELP?</p>
+            <h2>Frequently Asked Questions</h2>
+
+            <p>Important information about buying and using tokens.</p>
+          </div>
+
+        </div>
+
+        <details>
+          <summary>How much does one NEXUS token cost?</summary>
+
+          <p>
+            One NEXUS token costs ₦5,000. The minimum purchase is two
+            tokens, costing ₦10,000 per transaction.
+          </p>
+        </details>
+
+        <details>
+          <summary>How many tokens does it take to unlock a property?</summary>
+
+          <p>
+            Unlocking a property's protected details costs one token.
+          </p>
+        </details>
+
+        <details>
+          <summary>Will I pay again to view the same property?</summary>
+
+          <p>
+            No. Once you have successfully unlocked a property, you can
+            revisit its protected details without spending another token.
+          </p>
+        </details>
+
+        <details>
+          <summary>What if my payment succeeds but my tokens do not appear?</summary>
+
+          <p>
+            After the payment system is connected, payments will need to be
+            verified by the NEXUS backend before tokens are credited. If a
+            verified payment is not reflected, contact NEXUS support with
+            your transaction reference.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I transfer tokens to another student?</summary>
+
+          <p>
+            Token transfers have not been enabled. Do not assume that
+            tokens can be transferred or exchanged for cash.
+          </p>
+        </details>
+
+        <details>
+          <summary>Why is my token balance zero?</summary>
+
+          <p>
+            This page is currently a preview and does not retrieve verified
+            wallet data. A zero displayed here is not a live account balance.
+          </p>
+        </details>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="dashboard-footer">
+
+        <p>
+          &copy; <span data-current-year></span>
+          NEXUS. Find your place. Build your future.
+        </p>
+
+        <a href="index.html">Back to Home</a>
+
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    class="toast"
+    id="walletToast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+  <script src="token-wallet.js"></script>
+
+</body>
+</html>

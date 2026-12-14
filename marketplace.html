@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta
+    name="description"
+    content="Explore student accommodation around the University of Port Harcourt. Use NEXUS tokens to unlock private details of available properties."
+  >
+
+  <title>Explore Accommodation | NEXUS</title>
+
+  <link rel="stylesheet" href="marketplace.css">
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="marketplace.js" defer></script>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <div class="container navbar">
+
+      <a class="brand" href="index.html" aria-label="NEXUS homepage">
+        <span class="brand-mark">
+          <i class="fa-solid fa-house-chimney"></i>
+        </span>
+        <span>NEXUS</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="marketplace.html" aria-current="page">
+          Explore Lodges
+        </a>
+        <a href="index.html#how-it-works">How It Works</a>
+      </nav>
+
+      <div class="nav-actions" id="nav-actions">
+
+        <a class="btn btn-outline" href="auth.html">
+          Sign In
+        </a>
+
+        <a class="btn btn-primary" href="auth.html?role=student">
+          Join NEXUS
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+
+      <div class="container">
+
+        <span class="eyebrow">
+          YOUR NEXT HOME STARTS HERE
+        </span>
+
+        <h1>
+          Find your place
+          <span>around UNIPORT.</span>
+        </h1>
+
+        <p class="hero-description">
+          Explore accommodation options, compare properties, and use
+          NEXUS to access private property details when you're ready.
+        </p>
+
+        <!-- TOKEN EXPLANATION -->
+        <div class="token-intro">
+
+          <div class="token-intro-icon">
+            <i class="fa-solid fa-key"></i>
+          </div>
+
+          <div class="token-intro-copy">
+
+            <strong>One token. One new property unlock.</strong>
+
+            <p>
+              Each new property unlock costs one NEXUS token.
+              Properties you've already unlocked can be revisited
+              without spending another token.
+            </p>
+
+          </div>
+
+          <a href="token-wallet.html" class="token-intro-link">
+            Token Wallet
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </div>
+
+        <!-- SEARCH -->
+        <form class="search-panel" id="search-form">
+
+          <div class="form-field">
+
+            <label for="search-location">
+              Location or area
+            </label>
+
+            <div class="input-wrap">
+              <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+
+              <input
+                id="search-location"
+                name="location"
+                type="search"
+                placeholder="e.g. Choba, Alakahia"
+                autocomplete="off"
+              >
+            </div>
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="property-type">
+              Accommodation type
+            </label>
+
+            <select id="property-type" name="type">
+
+              <option value="">All types</option>
+
+              <option value="self-contained">
+                Self-contained
+              </option>
+
+              <option value="single-room">
+                Single room
+              </option>
+
+              <option value="shared-apartment">
+                Shared apartment
+              </option>
+
+              <option value="one-bedroom">
+                One-bedroom apartment
+              </option>
+
+            </select>
+
+          </div>
+
+          <div class="form-field">
+
+            <label for="max-price">
+              Maximum annual rent (₦)
+            </label>
+
+            <div class="input-wrap">
+              <i class="fa-solid fa-naira-sign" aria-hidden="true"></i>
+
+              <input
+                id="max-price"
+                name="maxPrice"
+                type="number"
+                min="0"
+                step="5000"
+                inputmode="numeric"
+                placeholder="e.g. 300000"
+              >
+            </div>
+
+          </div>
+
+          <button
+            class="btn btn-primary search-button"
+            type="submit"
+          >
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Search Lodges
+          </button>
+
+        </form>
+
+      </div>
+
+    </section>
+
+    <!-- MARKETPLACE -->
+    <section class="marketplace-section">
+
+      <div class="container">
+
+        <!-- RESULTS HEADER -->
+        <div class="results-heading">
+
+          <div>
+            <p class="eyebrow">THE MARKETPLACE</p>
+
+            <h2>Explore accommodation</h2>
+
+            <p id="results-description" aria-live="polite">
+              Browse properties and find accommodation that suits you.
+            </p>
+          </div>
+
+          <div class="results-actions">
+
+            <a href="token-wallet.html" class="wallet-shortcut">
+              <i class="fa-solid fa-wallet"></i>
+              <span>Token Wallet</span>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+
+            <div class="sort-control">
+
+              <label for="sort-by">Sort by</label>
+
+              <select id="sort-by">
+                <option value="recommended">Recommended</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+              </select>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filter-row" aria-label="Quick property filters">
+
+          <button
+            class="filter-chip active"
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All properties
+          </button>
+
+          <button
+            class="filter-chip"
+            type="button"
+            data-filter="self-contained"
+            aria-pressed="false"
+          >
+            Self-contained
+          </button>
+
+          <button
+            class="filter-chip"
+            type="button"
+            data-filter="single-room"
+            aria-pressed="false"
+          >
+            Single rooms
+          </button>
+
+          <button
+            class="filter-chip"
+            type="button"
+            data-filter="shared-apartment"
+            aria-pressed="false"
+          >
+            Shared apartments
+          </button>
+
+          <button
+            class="filter-chip"
+            type="button"
+            data-filter="one-bedroom"
+            aria-pressed="false"
+          >
+            One-bedroom
+          </button>
+
+        </div>
+
+        <!-- BACKEND STATUS -->
+        <div class="notice" id="marketplace-notice" role="status">
+
+          <div class="notice-icon">
+            <i class="fa-solid fa-circle-info"></i>
+          </div>
+
+          <div>
+            <strong id="notice-title">
+              Marketplace preview
+            </strong>
+
+            <p id="notice-message">
+              These illustrative listings demonstrate the marketplace
+              interface. They are not verified accommodation offers.
+              Live approved listings require a connected database.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- PROPERTY GRID -->
+        <div
+          class="property-grid"
+          id="property-grid"
+          aria-live="polite"
+          aria-busy="false"
+        >
+
+          <!-- PREVIEW PROPERTY 1 -->
+          <article
+            class="property-card"
+            data-id="preview-1"
+            data-type="self-contained"
+            data-location="choba"
+            data-price="280000"
+            data-status="preview"
+          >
+
+            <div class="property-image-wrap">
+
+              <img
+                class="property-image"
+                src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80"
+                alt="Illustrative modern apartment interior"
+                loading="lazy"
+              >
+
+              <span class="property-badge preview-badge">
+                <i class="fa-solid fa-flask"></i>
+                Preview listing
+              </span>
+
+              <button
+                class="favorite-btn"
+                type="button"
+                data-property-id="preview-1"
+                aria-pressed="false"
+                aria-label="Save preview property"
+                title="Save preview property"
+              >
+                <i class="fa-regular fa-heart"></i>
+              </button>
+
+            </div>
+
+            <div class="property-content">
+
+              <p class="property-location">
+                <i class="fa-solid fa-location-dot"></i>
+                Choba, Port Harcourt
+              </p>
+
+              <h3 class="property-title">
+                Modern Self-Contained Apartment
+              </h3>
+
+              <div class="property-details">
+
+                <span>
+                  <i class="fa-solid fa-bed"></i>
+                  Self-contained
+                </span>
+
+                <span>
+                  <i class="fa-solid fa-shower"></i>
+                  Private bathroom
+                </span>
+
+              </div>
+
+              <div class="property-bottom">
+
+                <p class="property-price">
+                  ₦280,000
+                  <small>per year · sample price</small>
+                </p>
+
+              </div>
+
+              <div class="property-access">
+
+                <span class="access-preview">
+                  <i class="fa-solid fa-eye"></i>
+                  Demonstration only
+                </span>
+
+                <a
+                  class="btn btn-primary property-link"
+                  href="property.html?id=preview-1"
+                >
+                  View Preview
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- PREVIEW PROPERTY 2 -->
+          <article
+            class="property-card"
+            data-id="preview-2"
+            data-type="single-room"
+            data-location="alakahia"
+            data-price="180000"
+            data-status="preview"
+          >
+
+            <div class="property-image-wrap">
+
+              <img
+                class="property-image"
+                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80"
+                alt="Illustrative bright student room interior"
+                loading="lazy"
+              >
+
+              <span class="property-badge preview-badge">
+                <i class="fa-solid fa-flask"></i>
+                Preview listing
+              </span>
+
+              <button
+                class="favorite-btn"
+                type="button"
+                data-property-id="preview-2"
+                aria-pressed="false"
+                aria-label="Save preview property"
+                title="Save preview property"
+              >
+                <i class="fa-regular fa-heart"></i>
+              </button>
+
+            </div>
+
+            <div class="property-content">
+
+              <p class="property-location">
+                <i class="fa-solid fa-location-dot"></i>
+                Alakahia, Port Harcourt
+              </p>
+
+              <h3 class="property-title">
+                Comfortable Student Room
+              </h3>
+
+              <div class="property-details">
+
+                <span>
+                  <i class="fa-solid fa-bed"></i>
+                  Single room
+                </span>
+
+                <span>
+                  <i class="fa-solid fa-house"></i>
+                  Shared facilities
+                </span>
+
+              </div>
+
+              <div class="property-bottom">
+
+                <p class="property-price">
+                  ₦180,000
+                  <small>per year · sample price</small>
+                </p>
+
+              </div>
+
+              <div class="property-access">
+
+                <span class="access-preview">
+                  <i class="fa-solid fa-eye"></i>
+                  Demonstration only
+                </span>
+
+                <a
+                  class="btn btn-primary property-link"
+                  href="property.html?id=preview-2"
+                >
+                  View Preview
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- PREVIEW PROPERTY 3 -->
+          <article
+            class="property-card"
+            data-id="preview-3"
+            data-type="shared-apartment"
+            data-location="rumuokoro"
+            data-price="220000"
+            data-status="preview"
+          >
+
+            <div class="property-image-wrap">
+
+              <img
+                class="property-image"
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80"
+                alt="Illustrative contemporary shared apartment"
+                loading="lazy"
+              >
+
+              <span class="property-badge preview-badge">
+                <i class="fa-solid fa-flask"></i>
+                Preview listing
+              </span>
+
+              <button
+                class="favorite-btn"
+                type="button"
+                data-property-id="preview-3"
+                aria-pressed="false"
+                aria-label="Save preview property"
+                title="Save preview property"
+              >
+                <i class="fa-regular fa-heart"></i>
+              </button>
+
+            </div>
+
+            <div class="property-content">
+
+              <p class="property-location">
+                <i class="fa-solid fa-location-dot"></i>
+                Rumuokoro, Port Harcourt
+              </p>
+
+              <h3 class="property-title">
+                Shared Student Apartment
+              </h3>
+
+              <div class="property-details">
+
+                <span>
+                  <i class="fa-solid fa-bed"></i>
+                  Shared apartment
+                </span>
+
+                <span>
+                  <i class="fa-solid fa-people-group"></i>
+                  Shared living space
+                </span>
+
+              </div>
+
+              <div class="property-bottom">
+
+                <p class="property-price">
+                  ₦220,000
+                  <small>per year · sample price</small>
+                </p>
+
+              </div>
+
+              <div class="property-access">
+
+                <span class="access-preview">
+                  <i class="fa-solid fa-eye"></i>
+                  Demonstration only
+                </span>
+
+                <a
+                  class="btn btn-primary property-link"
+                  href="property.html?id=preview-3"
+                >
+                  View Preview
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+        <!-- LOADING STATE -->
+        <div class="loading-state" id="loading-state" hidden>
+
+          <div class="loading-spinner" aria-hidden="true"></div>
+
+          <h3>Loading properties</h3>
+
+          <p>
+            Please wait while the marketplace loads available listings.
+          </p>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="empty-state" hidden>
+
+          <div class="empty-icon">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+
+          <h3>No matching properties found</h3>
+
+          <p>
+            Try another location, accommodation type, or price limit.
+          </p>
+
+          <button
+            class="btn btn-primary"
+            id="clear-filters"
+            type="button"
+          >
+            <i class="fa-solid fa-rotate-left"></i>
+            Clear Filters
+          </button>
+
+        </div>
+
+        <p class="preview-footnote">
+          <i class="fa-solid fa-circle-info"></i>
+          Sample properties, prices, and photographs are illustrative.
+          They are not verified accommodation offers. Preview listings
+          do not unlock private details or consume NEXUS tokens.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- TOKEN EXPLANATION -->
+    <section class="token-explainer-section">
+
+      <div class="container">
+
+        <div class="token-explainer">
+
+          <div class="token-explainer-main">
+
+            <div class="token-explainer-icon">
+              <i class="fa-solid fa-key"></i>
+            </div>
+
+            <div>
+
+              <span class="eyebrow">HOW PROPERTY ACCESS WORKS</span>
+
+              <h2>Unlock details when you're ready.</h2>
+
+              <p>
+                Browse available listings first. When a property supports
+                token unlocking, you can use one token to access its
+                private details. You won't be charged again to revisit
+                a property you've already unlocked.
+              </p>
+
+            </div>
+
+          </div>
+
+          <div class="token-rules">
+
+            <div class="token-rule">
+
+              <span class="token-rule-icon">
+                <i class="fa-solid fa-coins"></i>
+              </span>
+
+              <div>
+                <strong>1 token</strong>
+                <span>For each new property unlock</span>
+              </div>
+
+            </div>
+
+            <div class="token-rule">
+
+              <span class="token-rule-icon">
+                <i class="fa-solid fa-rotate"></i>
+              </span>
+
+              <div>
+                <strong>Free revisit</strong>
+                <span>For a property already unlocked</span>
+              </div>
+
+            </div>
+
+            <div class="token-rule">
+
+              <span class="token-rule-icon">
+                <i class="fa-solid fa-lock"></i>
+              </span>
+
+              <div>
+                <strong>Private by default</strong>
+                <span>Contact details require authorized access</span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="token-explainer-footer">
+
+            <p>
+              Token unlocking will work only after secure backend
+              verification has been implemented.
+            </p>
+
+            <a href="token-wallet.html" class="btn btn-primary">
+              Visit Token Wallet
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- LANDLORD CTA -->
+    <section class="landlord-cta">
+
+      <div class="container">
+
+        <div class="landlord-panel">
+
+          <div class="landlord-copy">
+
+            <span class="eyebrow">
+              FOR PROPERTY OWNERS
+            </span>
+
+            <h2>Have a lodge near UNIPORT?</h2>
+
+            <p>
+              Join NEXUS and work toward connecting your accommodation
+              with students looking for a place to live.
+            </p>
+
+            <a
+              class="btn btn-light"
+              href="auth.html?role=landlord"
+            >
+              Join as a Landlord
+              <i class="fa-solid fa-arrow-

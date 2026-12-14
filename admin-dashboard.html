@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="NEXUS administration dashboard for managing properties, users, token payments, referrals, and rewards."
+    >
+
+    <meta name="theme-color" content="#102a43">
+
+    <title>Admin Dashboard | NEXUS</title>
+
+
+    <link rel="stylesheet" href="admin-dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/admin-dashboard.js" defer></script>
+</head>
+
+<body class="admin-page">
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+
+        <a href="index.html" class="admin-brand">
+            <span class="brand-mark">N</span>
+
+            <span class="brand-name">
+                NEXUS
+                <span class="brand-subtitle">ADMINISTRATION</span>
+            </span>
+        </a>
+
+        <div class="admin-profile">
+            <div class="admin-avatar">A</div>
+
+            <div class="admin-profile-info">
+                <strong>Administrator</strong>
+                <span>Admin workspace</span>
+            </div>
+        </div>
+
+        <nav class="admin-navigation" aria-label="Admin navigation">
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <button
+                type="button"
+                class="nav-link active"
+                data-section="overview"
+                aria-current="page"
+            >
+                <span class="nav-icon">▦</span>
+                <span>Overview</span>
+            </button>
+
+            <button
+                type="button"
+                class="nav-link"
+                data-section="properties"
+            >
+                <span class="nav-icon">⌂</span>
+                <span>Property Reviews</span>
+                <span class="nav-count" id="pendingPropertyCount">—</span>
+            </button>
+
+            <button
+                type="button"
+                class="nav-link"
+                data-section="users"
+            >
+                <span class="nav-icon">♙</span>
+                <span>User Management</span>
+            </button>
+
+            <button
+                type="button"
+                class="nav-link"
+                data-section="reports"
+            >
+                <span class="nav-icon">⚑</span>
+                <span>Reports</span>
+            </button>
+
+            <p class="nav-heading">FINANCIALS</p>
+
+            <button
+                type="button"
+                class="nav-link"
+                data-section="payments"
+            >
+                <span class="nav-icon">₦</span>
+                <span>Payments & Tokens</span>
+            </button>
+
+            <button
+                type="button"
+                class="nav-link"
+                data-section="referrals"
+            >
+                <span class="nav-icon">↗</span>
+                <span>Referrals & Rewards</span>
+            </button>
+
+            <button
+                type="button"
+                class="nav-link"
+                data-section="accommodation"
+            >
+                <span class="nav-icon">✓</span>
+                <span>Accommodation Records</span>
+            </button>
+
+            <p class="nav-heading">NAVIGATION</p>
+
+            <a href="marketplace.html" class="nav-link">
+                <span class="nav-icon">⌕</span>
+                <span>Marketplace</span>
+            </a>
+
+            <a href="transactions.html" class="nav-link">
+                <span class="nav-icon">⇄</span>
+                <span>Transactions</span>
+            </a>
+
+            <a href="notifications.html" class="nav-link">
+                <span class="nav-icon">♧</span>
+                <span>Notifications</span>
+            </a>
+
+            <a href="index.html" class="nav-link">
+                <span class="nav-icon">↗</span>
+                <span>Visit Website</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            <span>Preview mode</span>
+        </div>
+
+    </aside>
+
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <!-- TOP BAR -->
+        <header class="admin-topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    aria-controls="adminSidebar"
+                >
+                    ☰
+                </button>
+
+                <div>
+                    <p class="eyebrow">NEXUS CONTROL CENTER</p>
+                    <h1 id="pageTitle">Overview</h1>
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="connection-badge" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    Backend not verified
+                </span>
+
+            </div>
+
+        </header>
+
+        <div class="admin-content">
+
+            <!-- GLOBAL NOTICE -->
+            <section
+                class="security-notice"
+                id="securityNotice"
+                aria-label="Administrative security notice"
+            >
+
+                <span class="notice-icon">!</span>
+
+                <div>
+                    <strong>Administrative actions are disabled</strong>
+
+                    <p>
+                        This dashboard is currently a frontend preview.
+                        Secure authentication, server-side admin authorization,
+                        database policies, and verified payment processing must
+                        be configured before real records can be managed.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- ================= OVERVIEW ================= -->
+            <section
+                class="admin-section active"
+                id="section-overview"
+                aria-labelledby="overviewHeading"
+            >
+
+                <div class="welcome-row">
+
+                    <div>
+                        <p class="section-kicker">DASHBOARD</p>
+                        <h2 id="overviewHeading">Platform overview</h2>
+
+                        <p>
+                            Monitor accommodation listings, users, token payments,
+                            and referral rewards across NEXUS.
+                        </p>
+                    </div>
+
+                    <span class="preview-label">PREVIEW MODE</span>
+
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+                            <span>Total users</span>
+                            <span class="stat-icon users-icon">♙</span>
+                        </div>
+
+                        <strong class="stat-value" data-stat="users">—</strong>
+
+                        <p>Awaiting verified database data</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+                            <span>Active properties</span>
+                            <span class="stat-icon property-icon">⌂</span>
+                        </div>
+
+                        <strong class="stat-value" data-stat="properties">—</strong>
+
+                        <p>Approved and available listings</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+                            <span>Pending reviews</span>
+                            <span class="stat-icon pending-icon">◷</span>
+                        </div>
+
+                        <strong class="stat-value" data-stat="pending">—</strong>
+
+                        <p>Awaiting administrative review</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-card-top">
+                            <span>Verified payments</span>
+                            <span class="stat-icon payment-icon">₦</span>
+                        </div>
+
+                        <strong class="stat-value" data-stat="payments">—</strong>
+
+                        <p>Server-verified payment records</p>
+
+                    </article>
+
+                </div>
+
+                <!-- TOKEN SUMMARY -->
+                <article class="panel token-overview-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="section-kicker">TOKEN ECONOMY</p>
+                            <h3>Token system overview</h3>
+
+                            <p>
+                                Monitor the rules governing property access
+                                and token purchases.
+                            </p>
+                        </div>
+
+                        <span class="panel-icon">₦</span>
+                    </div>
+
+                    <div class="token-rules-grid">
+
+                        <div class="token-rule">
+                            <span>Price per token</span>
+                            <strong>₦5,000</strong>
+                        </div>
+
+                        <div class="token-rule">
+                            <span>Minimum purchase</span>
+                            <strong>2 tokens</strong>
+                            <small>₦10,000 per purchase</small>
+                        </div>
+
+                        <div class="token-rule">
+                            <span>New property unlock</span>
+                            <strong>1 token</strong>
+                        </div>
+
+                        <div class="token-rule">
+                            <span>Previously unlocked property</span>
+                            <strong>Free access</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="info-note">
+                        Token balances must only be credited after verified
+                        payment confirmation. Unlocks must be processed
+                        securely by the backend.
+                    </div>
+
+                </article>
+
+                <!-- OVERVIEW GRID -->
+                <div class="overview-grid">
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Platform activity</h3>
+                                <p>Recent administrative events</p>
+                            </div>
+                        </div>
+
+                        <div class="empty-state">
+                            <span class="empty-icon">▤</span>
+
+                            <h4>No activity loaded</h4>
+
+                            <p>
+                                Audit events will appear here when the
+                                database and server-side audit logging
+                                are connected.
+                            </p>
+                        </div>
+
+                    </article>
+
+                    <article class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Property review queue</h3>
+                                <p>Listings awaiting review</p>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="text-button"
+                                data-open-section="properties"
+                            >
+                                View queue →
+                            </button>
+                        </div>
+
+                        <div class="empty-state compact-empty">
+                            <span class="empty-icon">⌂</span>
+
+                            <h4>No records loaded</h4>
+
+                            <p>
+                                Pending property submissions will appear
+                                when the authorized database connection
+                                is implemented.
+                            </p>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- REFERRAL OVERVIEW -->
+                <article class="panel referral-overview-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <p class="section-kicker">REFERRAL PROGRAM</p>
+                            <h3>Referral rewards overview</h3>
+
+                            <p>
+                                Review referrals, reward eligibility,
+                                and verified reward payments.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="text-button"
+                            data-open-section="referrals"
+                        >
+                            View referrals →
+                        </button>
+
+                    </div>
+
+                    <div class="referral-summary-grid">
+
+                        <div class="referral-summary-card">
+                            <span>Total referrals</span>
+                            <strong data-referral-stat="total">—</strong>
+                            <small>Awaiting database connection</small>
+                        </div>
+
+                        <div class="referral-summary-card">
+                            <span>Pending verification</span>
+                            <strong data-referral-stat="pending">—</strong>
+                            <small>Eligibility not yet verified</small>
+                        </div>
+
+                        <div class="referral-summary-card">
+                            <span>Approved rewards</span>
+                            <strong data-referral-stat="approved">—</strong>
+                            <small>Awaiting verified records</small>
+                        </div>
+
+                        <div class="referral-summary-card">
+                            <span>Rewards paid</span>
+                            <strong data-referral-stat="paid">—</strong>
+                            <small>Verified payments only</small>
+                        </div>
+
+                    </div>
+
+                </article>
+
+                <!-- QUICK ACTIONS -->
+                <article class="panel quick-actions-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Administration modules</h3>
+                            <p>Choose a dashboard section</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <button type="button" data-open-section="properties">
+                            <span class="quick-action-icon">⌂</span>
+                            <strong>Review properties</strong>
+                            <small>Inspect listing submissions</small>
+                        </button>
+
+                        <button type="button" data-open-section="users">
+                            <span class="quick-action-icon">♙</span>
+                            <strong>Manage users</strong>
+                            <small>Review student and landlord accounts</small>
+                        </button>
+
+                        <button type="button" data-open-section="payments">
+                            <span class="quick-action-icon">₦</span>
+                            <strong>Payments and tokens</strong>
+                            <small>Inspect token purchase records</small>
+                        </button>
+
+                        <button type="button" data-open-section="referrals">
+                            <span class="quick-action-icon">↗</span>
+                            <strong>Referrals and rewards</strong>
+                            <small>Monitor referral eligibility</small>
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <!-- ================= PROPERTIES ================= -->
+            <section
+                class="admin-section"
+                id="section-properties"
+                aria-labelledby="propertiesHeading"
+                hidden
+            >
+
+                <div class="section-intro">
+                    <p class="section-kicker">LISTING CONTROL</p>
+                    <h2 id="propertiesHeading">Property reviews</h2>
+
+                    <p>
+                        Review landlord submissions before they become
+                        visible in the public marketplace.
+                    </p>
+                </div>
+
+                <div class="filter-bar">
+
+                    <label class="search-field">
+                        <span>⌕</span>
+
+                        <input
+                            type="search"
+                            id="propertySearch"
+                            placeholder="Search properties..."
+                            autocomplete="off"
+                        >
+                    </label>
+
+                    <label class="filter-select">
+                        <span class="visually-hidden">Property status</span>
+
+                        <select id="propertyStatusFilter">
+                            <option value="all">All statuses</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </label>
+
+                </div>
+
+                <div class="table-panel">
+
+                    <div class="table-heading">
+                        <div>
+                            <h3>Property submissions</h3>
+                            <p>Only approved and available listings should be public.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>PROPERTY</th>
+                                    <th>LANDLORD</th>
+                                    <th>LOCATION</th>
+                                    <th>STATUS</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="propertiesTable">
+                                <tr>
+                                    <td colspan="5" class="table-empty">
+                                        No property records loaded.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= USERS ================= -->
+            <section
+                class="admin-section"
+                id="section-users"
+                aria-labelledby="usersHeading"
+                hidden
+            >
+
+                <div class="section-intro">
+                    <p class="section-kicker">ACCOUNT CONTROL</p>
+                    <h2 id="usersHeading">User management</h2>
+
+                    <p>
+                        Review student and landlord

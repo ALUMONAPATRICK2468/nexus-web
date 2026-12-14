@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102a43">
+
+    <meta
+        name="description"
+        content="Manage your NEXUS student accommodation search, saved properties, token wallet, and account."
+    >
+
+    <title>Student Dashboard | NEXUS</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+</head>
+
+<body class="student-dashboard-page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a href="index.html" class="brand">
+            <span class="brand-icon">
+                <i class="fa-solid fa-house-chimney"></i>
+            </span>
+
+            <span>
+                NEXUS<span class="brand-dot">.</span>
+            </span>
+        </a>
+
+        <!-- STUDENT PROFILE -->
+        <div class="sidebar-profile">
+
+            <div class="avatar" id="sidebar-avatar">S</div>
+
+            <div class="profile-copy">
+                <strong id="sidebar-name">Student Account</strong>
+                <span>Student</span>
+            </div>
+
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav" aria-label="Student navigation">
+
+            <a href="dashboard.html" class="nav-item active" aria-current="page">
+                <i class="fa-solid fa-table-columns"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="marketplace.html" class="nav-item">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Explore Lodges</span>
+            </a>
+
+            <a href="favorites.html" class="nav-item">
+                <i class="fa-regular fa-heart"></i>
+                <span>Saved Properties</span>
+            </a>
+
+            <a href="student-profile.html" class="nav-item">
+                <i class="fa-regular fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <p class="menu-label secondary-label">YOUR ACCOUNT</p>
+
+            <a href="token-wallet.html" class="nav-item">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Token Wallet</span>
+            </a>
+
+            <a href="transactions.html" class="nav-item">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>Transactions</span>
+            </a>
+
+            <a href="nexus-rewards.html" class="nav-item">
+                <i class="fa-solid fa-gift"></i>
+                <span>NEXUS Rewards</span>
+            </a>
+
+            <a href="notifications.html" class="nav-item">
+                <i class="fa-regular fa-bell"></i>
+                <span>Notifications</span>
+            </a>
+
+            <a href="messages.html" class="nav-item">
+                <i class="fa-regular fa-comment-dots"></i>
+                <span>Messages</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR FOOTER -->
+        <div class="sidebar-bottom">
+
+            <div class="help-box">
+
+                <span class="help-icon">
+                    <i class="fa-solid fa-headset"></i>
+                </span>
+
+                <strong>Need help?</strong>
+
+                <p>
+                    We're building a better student accommodation experience.
+                </p>
+
+                <a href="index.html#contact">
+                    Visit NEXUS
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <button class="logout-btn" id="logout-btn" type="button">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Sign Out</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MOBILE OVERLAY -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button
+                class="icon-button menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Open navigation"
+                aria-expanded="false"
+                aria-controls="sidebar"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="topbar-heading">
+                <span class="topbar-label">STUDENT PORTAL</span>
+                <h1>My Dashboard</h1>
+            </div>
+
+            <div class="topbar-actions">
+
+                <a
+                    href="notifications.html"
+                    class="icon-button notification-button"
+                    aria-label="Notifications"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                </a>
+
+                <a href="student-profile.html" class="topbar-user">
+
+                    <span class="avatar small-avatar" id="topbar-avatar">S</span>
+
+                    <span class="topbar-user-copy">
+                        <strong id="topbar-name">Student</strong>
+                        <small>My account</small>
+                    </span>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </a>
+
+            </div>
+
+        </header>
+
+        <div class="dashboard-container">
+
+            <!-- CONNECTION NOTICE -->
+            <div class="preview-banner" id="dashboard-notice" role="status">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <p>
+                    <strong>Account data not connected:</strong>
+                    Your live token balance, reward points, and account
+                    statistics will appear after secure database integration.
+                </p>
+
+            </div>
+
+            <!-- WELCOME SECTION -->
+            <section class="welcome-section">
+
+                <div class="welcome-copy">
+
+                    <span class="eyebrow">YOUR STUDENT SPACE</span>
+
+                    <h2>
+                        Welcome back,
+                        <span id="welcome-name">Student</span>!
+                        <span class="wave" aria-hidden="true">👋</span>
+                    </h2>
+
+                    <p>
+                        Find your next home, organize your favorites,
+                        and manage your NEXUS account in one place.
+                    </p>
+
+                    <div class="welcome-actions">
+
+                        <a href="marketplace.html" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            Explore Accommodations
+                        </a>
+
+                        <a href="token-wallet.html" class="btn btn-secondary">
+                            <i class="fa-solid fa-wallet"></i>
+                            Open Token Wallet
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="welcome-illustration" aria-hidden="true">
+
+                    <div class="illustration-circle">
+                        <i class="fa-solid fa-house-chimney-window"></i>
+                    </div>
+
+                    <span class="floating-icon float-one">
+                        <i class="fa-solid fa-key"></i>
+                    </span>
+
+                    <span class="floating-icon float-two">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </span>
+
+                    <span class="floating-icon float-three">
+                        <i class="fa-solid fa-heart"></i>
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- ACCOUNT STATISTICS -->
+            <section class="stats-grid" aria-label="Account overview">
+
+                <!-- SAVED PROPERTIES -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-icon teal-icon">
+                            <i class="fa-regular fa-heart"></i>
+                        </span>
+
+                        <span class="stat-tag">Your activity</span>
+                    </div>
+
+                    <p class="stat-label">Saved Properties</p>
+
+                    <h3 id="saved-count">—</h3>
+
+                    <a href="favorites.html" class="stat-link">
+                        View favorites
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </article>
+
+                <!-- TOKEN BALANCE -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-icon orange-icon">
+                            <i class="fa-solid fa-coins"></i>
+                        </span>
+
+                        <span class="stat-tag">Wallet</span>
+                    </div>
+
+                    <p class="stat-label">Available Tokens</p>
+
+                    <h3 id="token-count">—</h3>
+
+                    <p class="stat-description">
+                        Used to unlock private property details.
+                    </p>
+
+                    <a href="token-wallet.html" class="stat-link">
+                        Open wallet
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </article>
+
+                <!-- REWARD POINTS -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-icon purple-icon">
+                            <i class="fa-solid fa-gift"></i>
+                        </span>
+
+                        <span class="stat-tag">Rewards</span>
+                    </div>
+
+                    <p class="stat-label">Reward Points</p>
+
+                    <h3 id="reward-count">—</h3>
+
+                    <p class="stat-description">
+                        View your available rewards and referral activity.
+                    </p>
+
+                    <a href="nexus-rewards.html" class="stat-link">
+                        View rewards
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </article>
+
+                <!-- PROFILE STATUS -->
+                <article class="stat-card">
+
+                    <div class="stat-top">
+                        <span class="stat-icon green-icon">
+                            <i class="fa-solid fa-user-check"></i>
+                        </span>
+
+                        <span class="stat-tag">Account</span>
+                    </div>
+
+                    <p class="stat-label">Profile Status</p>
+
+                    <h3 class="status-value" id="profile-status">
+                        Not verified
+                    </h3>
+
+                    <a href="student-profile.html" class="stat-link">
+                        View profile
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </article>
+
+            </section>
+
+            <!-- TOKEN ACCESS EXPLANATION -->
+            <section class="token-access-card">
+
+                <div class="token-access-icon">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+
+                <div class="token-access-copy">
+
+                    <span class="eyebrow">PROPERTY ACCESS</span>
+
+                    <h2>Find a place. Unlock the details.</h2>
+
+                    <p>
+                        Explore available accommodation listings. When you're
+                        ready to contact a landlord, use your NEXUS tokens to
+                        unlock the property's private details.
+                    </p>
+
+                    <p class="token-access-note">
+                        Properties you've already unlocked remain accessible
+                        without another token deduction.
+                    </p>
+
+                </div>
+
+                <a href="marketplace.html" class="btn btn-primary">
+                    Explore Properties
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </section>
+
+            <!-- CONTENT GRID -->
+            <div class="content-grid">
+
+                <!-- RECENTLY SAVED -->
+                <section class="panel recent-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="eyebrow">YOUR SHORTLIST</span>
+                            <h2>Recently Saved</h2>
+                        </div>
+
+                        <a href="favorites.html" class="view-all">
+                            View all
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <div id="saved-properties" class="saved-properties">
+
+                        <div class="empty-state">
+
+                            <span class="empty-icon">
+                                <i class="fa-regular fa-heart"></i>
+                            </span>
+
+                            <h3>No saved properties loaded</h3>
+
+                            <p>
+                                Save properties while exploring the marketplace
+                                to build your accommodation shortlist.
+                            </p>
+
+                            <a href="marketplace.html" class="btn btn-primary">
+                                Browse Lodges
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- QUICK ACTIONS -->
+                <section class="panel quick-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="eyebrow">SHORTCUTS</span>
+                            <h2>Quick Actions</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="quick-actions">
+
+                        <a href="marketplace.html" class="quick-action">
+
+                            <span class="quick-icon teal-icon">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+
+                            <span class="quick-copy">
+                                <strong>Find Accommodation</strong>
+                                <small>Explore available student lodges</small>
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right action-arrow"></i>
+
+                        </a>
+
+                        <a href="student-profile.html" class="quick-action">
+
+                            <span class="quick-icon purple-icon">
+                                <i class="fa-regular fa-id-card"></i>
+                            </span>
+
+                            <span class="quick-copy">
+                                <strong>My Profile</strong>
+                                <small>Review your account information</small>
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right action-arrow"></i>
+
+                        </a>
+
+                        <a href="token-wallet.html" class="quick-action">
+
+                            <span class="quick-icon orange-icon">
+                                <i class="fa-solid fa-wallet"></i>
+                            </span>
+
+                            <span class="quick-copy">
+                                <strong>Token Wallet</strong>
+                                <small>Manage token purchases and balance</small>
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right action-arrow"></i>
+
+                        </a>
+
+                        <a href="transactions.html" class="quick-action">
+
+                            <span class="quick-icon green-icon">
+                                <i class="fa-solid fa-receipt"></i>
+                            </span>
+
+                            <span class="quick-copy">
+                                <strong>Transaction History</strong>
+                                <small>Review recorded account activity</small>
+                            </span>
+
+                            <i class="fa-solid fa-chevron-right action-arrow"></i>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- DISCOVER SECTION -->
+            <section class="discover-section">
+
+                <div class="discover-heading">
+
+                    <div>
+                        <span class="eyebrow">START EXPLORING</span>
+
+                        <h2>Discover Accommodation</h2>
+
+                        <p>
+                            Explore sample accommodation previews around
+                            the University of Port Harcourt.
+                        </p>
+                    </div>
+
+                    <a href="marketplace.html" class="text-link">
+                        Explore all
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <div class="discover-grid">
+
+                    <!-- PREVIEW 1 -->
+                    <article class="discover-card">
+
+                        <a
+                            href="property.html?id=preview-1"
+                            class="discover-image"
+                        >
+
+                            <img
+                                src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=700&q=80"
+                                alt="Illustrative self-contained accommodation"
+                                loading="lazy"
+                            >
+
+                            <span class="preview-label">Sample preview</span>
+
+                        </a>
+
+                        <div class="discover-info">
+
+                            <span class="property-area">
+                                <i class="fa-solid fa-location-dot"></i>
+                                Choba
+                            </span>
+
+                            <h3>Comfortable Self-Contained Room</h3>
+
+                            <div class="discover-bottom">
+                                <strong>Illustrative price</strong>
+
+                                <a
+                                    href="property.html?id=preview-1"
+                                    aria-label="View sample Choba property"
+                                >
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PREVIEW 2 -->
+                    <article class="discover-card">
+
+                        <a
+                            href="property.html?id=preview-2"
+                            class="discover-image"
+                        >
+
+                            <img
+                                src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80"
+                                alt="Illustrative single-room accommodation"
+                                loading="lazy"
+                            >
+
+                            <span class="preview-label">Sample preview</span>
+
+                        </a>
+
+                        <div class="discover-info">
+
+                            <span class="property-area">
+                                <i class="fa-solid fa-location-dot"></i>
+                                Alakahia
+                            </span>
+
+                            <h3>Affordable Single Room</h3>
+
+                            <div class="discover-bottom">
+                                <strong>Illustrative price</strong>
+                              
+                                <a
+                                    href="property.html?id=preview-2"
+                                    aria-label="View sample Alakahia property"
+                                >
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- DASHBOARD FOOTER -->
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; <span data-current-year></span>
+                    NEXUS. Built for a better student accommodation experience.
+                </p>
+
+                <a href="index.html">
+                    Visit NEXUS
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <!-- DASHBOARD TOAST NOTIFICATIONS -->
+    <div
+        class="dashboard-toast"
+        id="dashboard-toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <!-- MOBILE SIDEBAR SCRIPT SUPPORT -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+
+    <script>
+        window.nexusSupabase =
+            window.nexusSupabaseClient || window.nexusSupabase || null;
+    </script>
+
+    <script src="dashboard.js" defer></script>
+
+</body>
+</html>
+
+
+                               

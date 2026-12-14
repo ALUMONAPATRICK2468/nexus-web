@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+
+  <title>My Favorites | NEXUS</title>
+  <meta name="description" content="View your saved student accommodation listings on NEXUS.">
+
+  <link rel="stylesheet" href="favorites.css">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+      <span>NEXUS</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="top-navigation" id="topNavigation">
+      <a href="index.html">Home</a>
+      <a href="marketplace.html">Explore Lodges</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="auth.html" class="sign-in-link">Sign In</a>
+    </nav>
+  </header>
+
+  <div class="page-layout">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar" id="userAvatar">N</div>
+        <div>
+          <strong id="userName">NEXUS Member</strong>
+          <span>Student account</span>
+        </div>
+      </div>
+
+      <p class="sidebar-heading">MAIN MENU</p>
+
+      <nav class="sidebar-links">
+        <a href="dashboard.html">
+          <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+        <a href="marketplace.html">
+          <i class="fa-solid fa-building"></i> Explore Lodges
+        </a>
+        <a href="favorites.html" class="active">
+          <i class="fa-solid fa-heart"></i> My Favorites
+          <span class="nav-count" id="favoriteNavCount">0</span>
+        </a>
+        <a href="messages.html">
+          <i class="fa-regular fa-message"></i> Messages
+        </a>
+        <a href="notifications.html">
+          <i class="fa-regular fa-bell"></i> Notifications
+        </a>
+      </nav>
+
+      <p class="sidebar-heading">MY ACCOUNT</p>
+
+      <nav class="sidebar-links">
+        <a href="student-profile.html">
+          <i class="fa-regular fa-user"></i> Student Profile
+        </a>
+        <a href="token-wallet.html">
+          <i class="fa-solid fa-wallet"></i> Token Wallet
+        </a>
+        <a href="nexus-rewards.html">
+          <i class="fa-solid fa-gift"></i> Nexus Rewards
+        </a>
+        <a href="referral-details.html">
+          <i class="fa-solid fa-user-plus"></i> Referrals
+        </a>
+        <a href="transactions.html">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button type="button" id="signOutButton">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <section class="page-hero">
+        <div class="hero-copy">
+          <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+          <h1>My <span>Favorites.</span></h1>
+          <p>
+            Keep the lodges you love in one place and compare your options
+            as you search for your next home around UNIPORT.
+          </p>
+
+          <a href="marketplace.html" class="primary-button">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Explore Lodges
+          </a>
+        </div>
+
+        <div class="hero-illustration" aria-hidden="true">
+          <div class="illustration-circle">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <span class="floating-icon floating-one">
+            <i class="fa-solid fa-house"></i>
+          </span>
+          <span class="floating-icon floating-two">
+            <i class="fa-solid fa-location-dot"></i>
+          </span>
+        </div>
+      </section>
+
+      <section class="stats-row">
+        <article class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <div>
+            <span>Saved Properties</span>
+            <h2 id="favoriteCount">0</h2>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon location-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div>
+            <span>Locations Saved</span>
+            <h2 id="locationCount">0</h2>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon budget-icon">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <div>
+            <span>Lowest Listed Price</span>
+            <h2 id="lowestPrice">—</h2>
+          </div>
+        </article>
+      </section>
+
+      <section class="favorites-section">
+
+        <div class="section-heading">
+          <div>
+            <h2>Your Saved Lodges</h2>
+            <p>Compare your favorites and decide which one to explore next.</p>
+          </div>
+
+          <a href="marketplace.html" class="text-link">
+            Browse more <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <div class="filter-toolbar">
+          <label class="search-field">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="favoriteSearch"
+                   placeholder="Search by lodge or location..."
+                   aria-label="Search saved lodges">
+          </label>
+
+          <select id="priceSort" aria-label="Sort favorites by price">
+            <option value="default">Recently saved</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+
+        <div class="preview-notice" id="previewNotice">
+          <i class="fa-solid fa-circle-info"></i>
+          <p>
+            Favorites currently use this browser's preview storage.
+            Sign-in-based syncing will be available after account and database
+            integration.
+          </p>
+        </div>
+
+        <div class="favorites-grid" id="favoritesGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">
+            <i class="fa-regular fa-heart"></i>
+          </div>
+          <h3 id="emptyTitle">Your favorites are waiting</h3>
+          <p id="emptyMessage">
+            Save lodges you like from the marketplace and they will appear here.
+          </p>
+          <a href="marketplace.html" class="primary-button">
+            <i class="fa-solid fa-building"></i>
+            Find a Lodge
+          </a>
+        </div>
+
+        <div class="bottom-tip">
+          <div class="tip-icon">
+            <i class="fa-regular fa-lightbulb"></i>
+          </div>
+          <div>
+            <strong>A helpful tip</strong>
+            <p>
+              Compare location, annual rent, accommodation type, and available
+              amenities before making a decision. Always verify a property
+              before sending money.
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <footer class="page-footer">
+        <p>&copy; <span id="currentYear"></span> NEXUS. Built for better student living.</p>
+        <span>Find your place around UNIPORT.</span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="favorites.js"></script>
+</body>
+</html>

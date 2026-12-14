@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Explore student accommodation around the University of Port Harcourt with NEXUS.">
+  <title>Property Details | NEXUS</title>
+
+  <link rel="stylesheet" href="property.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+  <header class="site-header">
+
+    <a href="index.html" class="brand" aria-label="NEXUS home">
+      <span class="brand-icon">
+        <i class="fa-solid fa-house-chimney"></i>
+      </span>
+      <span>NEXUS<span class="brand-dot">.</span></span>
+    </a>
+
+    <nav class="nav-links" id="nav-links">
+      <a href="index.html">Home</a>
+      <a href="marketplace.html" class="active">Explore Lodges</a>
+      <a href="index.html#how-it-works">How It Works</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="auth.html" class="login-link">Sign In</a>
+      <a href="auth.html" class="btn btn-primary nav-cta">Join NEXUS</a>
+    </div>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="nav-links"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+  </header>
+
+
+  <main class="page-container">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="marketplace.html">Explore Lodges</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span aria-current="page">Property Details</span>
+    </nav>
+
+
+    <!-- PROPERTY HEADING -->
+
+    <section class="page-heading">
+
+      <div>
+        <span class="eyebrow">ACCOMMODATION DETAILS</span>
+
+        <h1 id="property-title">Student Accommodation</h1>
+
+        <p class="property-location">
+          <i class="fa-solid fa-location-dot"></i>
+          <span id="property-location">Around University of Port Harcourt</span>
+        </p>
+      </div>
+
+      <button
+        class="favorite-btn"
+        id="favorite-btn"
+        type="button"
+        aria-pressed="false"
+      >
+        <i class="fa-regular fa-heart"></i>
+        <span>Save</span>
+      </button>
+
+    </section>
+
+
+    <!-- PREVIEW NOTICE -->
+
+    <div class="preview-notice" id="preview-notice">
+      <i class="fa-solid fa-circle-info"></i>
+
+      <div>
+        <strong>Development preview</strong>
+        <p>
+          This sample property is for website development.
+          It is not a verified, live accommodation listing.
+        </p>
+      </div>
+    </div>
+
+
+    <!-- PROPERTY GALLERY -->
+
+    <section class="gallery" aria-label="Property photographs">
+
+      <div class="gallery-main">
+        <img
+          id="main-image"
+          src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=85"
+          alt="Example accommodation interior"
+        >
+
+        <span class="image-label">
+          <i class="fa-regular fa-images"></i>
+          Property photographs
+        </span>
+      </div>
+
+      <div class="gallery-side">
+        <img
+          id="side-image-one"
+          src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=85"
+          alt="Example accommodation bedroom"
+          loading="lazy"
+        >
+
+        <img
+          id="side-image-two"
+          src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85"
+          alt="Example accommodation living space"
+          loading="lazy"
+        >
+      </div>
+
+    </section>
+
+
+    <!-- PROPERTY DETAILS -->
+
+    <div class="details-layout">
+
+      <section class="details-main">
+
+        <section class="content-card property-summary">
+
+          <div class="summary-badges">
+            <span class="type-badge" id="property-type">Self-contained</span>
+
+            <span class="status-badge" id="listing-status">
+              <i class="fa-solid fa-circle-info"></i>
+              Preview listing
+            </span>
+          </div>
+
+          <h2>About this accommodation</h2>
+
+          <p id="property-description">
+            This sample listing demonstrates how students will explore
+            accommodation options around UNIPORT.
+          </p>
+
+        </section>
+
+
+        <!-- OVERVIEW -->
+
+        <section class="content-card detail-section">
+
+          <h2>Property overview</h2>
+
+          <div class="overview-grid">
+
+            <div class="overview-item">
+              <span class="overview-icon">
+                <i class="fa-solid fa-house"></i>
+              </span>
+
+              <div>
+                <span>Accommodation</span>
+                <strong id="overview-type">Self-contained</strong>
+              </div>
+            </div>
+
+            <div class="overview-item">
+              <span class="overview-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </span>
+
+              <div>
+                <span>Location</span>
+                <strong id="overview-location">Choba</strong>
+              </div>
+            </div>
+
+            <div class="overview-item">
+              <span class="overview-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </span>
+
+              <div>
+                <span>Nearby institution</span>
+                <strong>UNIPORT</strong>
+              </div>
+            </div>
+
+            <div class="overview-item">
+              <span class="overview-icon">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </span>
+
+              <div>
+                <span>Listing status</span>
+                <strong id="overview-status">Preview</strong>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- AMENITIES -->
+
+        <section class="content-card detail-section">
+
+          <h2>Features and amenities</h2>
+
+          <p class="section-description" id="amenities-description">
+            Facilities must be confirmed before a property is published
+            as a live listing.
+          </p>
+
+          <div class="amenities-grid" id="amenities-grid">
+
+            <div class="amenity">
+              <i class="fa-solid fa-droplet"></i>
+              Water supply
+            </div>
+
+            <div class="amenity">
+              <i class="fa-solid fa-bolt"></i>
+              Electricity
+            </div>
+
+            <div class="amenity">
+              <i class="fa-solid fa-shield-halved"></i>
+              Security
+            </div>
+
+            <div class="amenity">
+              <i class="fa-solid fa-bath"></i>
+              Bathroom
+            </div>
+
+            <div class="amenity">
+              <i class="fa-solid fa-kitchen-set"></i>
+              Kitchen space
+            </div>
+
+            <div class="amenity">
+              <i class="fa-solid fa-road"></i>
+              Road access
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- LOCATION -->
+
+        <section class="content-card detail-section">
+
+          <h2>Location information</h2>
+
+          <div class="location-card">
+
+            <span class="location-icon">
+              <i class="fa-solid fa-map-location-dot"></i>
+            </span>
+
+            <div>
+              <strong id="location-card-title">Choba, Rivers State</strong>
+
+              <p id="location-description">
+                General location information is displayed here.
+                Exact addresses may be restricted until access is granted.
+              </p>
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- PROTECTED PROPERTY INFORMATION -->
+
+        <section class="content-card protected-card" id="protected-card">
+
+          <div class="protected-heading">
+
+            <span class="protected-icon" id="protected-icon">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+
+            <div>
+              <span class="section-kicker">PRIVATE INFORMATION</span>
+
+              <h2 id="protected-title">Property details are protected</h2>
+
+              <p id="protected-description">
+                Access the private details of an eligible property
+                through your NEXUS account.
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="protected-list" id="protected-list">
+
+            <div class="protected-item">
+              <i class="fa-solid fa-user"></i>
+
+              <div>
+                <span>Landlord information</span>
+                <strong>Protected</strong>
+              </div>
+            </div>
+
+            <div class="protected-item">
+              <i class="fa-solid fa-phone"></i>
+
+              <div>
+                <span>Contact details</span>
+                <strong>Protected</strong>
+              </div>
+            </div>
+
+            <div class="protected-item">
+              <i class="fa-solid fa-map-pin"></i>
+
+              <div>
+                <span>Exact address</span>
+                <strong>Protected</strong>
+              </div>
+            </div>
+
+          </div>
+
+
+          <p class="protected-notice" id="protected-notice" role="status">
+            Private information will only be displayed after the
+            backend confirms that you have access.
+          </p>
+
+        </section>
+
+
+        <a href="marketplace.html" class="back-link">
+          <i class="fa-solid fa-arrow-left"></i>
+          Back to all accommodations
+        </a>
+
+      </section>
+
+
+      <!-- ACCESS SIDEBAR -->
+
+      <aside class="details-sidebar">
+
+        <section class="access-card">
+
+          <span class="card-eyebrow">PROPERTY ACCESS</span>
+
+          <h2>Access property details</h2>
+
+          <p class="access-description">
+            Sign in to check whether you can access this property's
+            private information.
+          </p>
+
+
+          <!-- ACCESS STATUS -->
+
+          <div class="access-status-box" id="access-status-box">
+
+            <span class="access-status-icon" id="access-status-icon">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+
+            <div>
+              <strong id="access-status-title">Access not confirmed</strong>
+
+              <p id="access-status-description">
+                Your access status will be checked after sign-in.
+              </p>
+            </div>
+
+          </div>
+
+
+          <!-- PRIMARY ACTION -->
+
+          <button
+            class="btn btn-primary access-button"
+            id="access-button"
+            type="button"
+          >
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span>Sign in to continue</span>
+          </button>
+
+
+          <p class="access-message" id="access-message" role="status" aria-live="polite">
+            This sample listing cannot currently be unlocked.
+          </p>
+
+
+          <div class="access-divider"></div>
+
+
+          <div class="access-benefit">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Private details are protected.</span>
+          </div>
+
+          <div class="access-benefit">
+            <i class="fa-solid fa-check-circle"></i>
+            <span>Previously unlocked properties should remain accessible.</span>
+          </div>
+
+          <div class="access-benefit">
+            <i class="fa-solid fa-receipt"></i>
+            <span>Access records should be reflected in your transactions.</span>
+          </div>
+
+
+          <a href="marketplace.html" class="browse-link">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            Continue exploring properties
+          </a>
+
+        </section>
+
+      </aside>
+
+    </div>
+
+
+    <!-- BOTTOM CTA -->
+
+    <section class="bottom-cta">
+
+      <div>
+        <span class="eyebrow">YOUR NEXT HOME STARTS HERE</span>
+
+        <h2>Still exploring your options?</h2>
+
+        <p>
+          Browse available accommodation and find a place that
+          suits your needs.
+        </p>
+      </div>
+
+      <a href="marketplace.html" class="btn btn-light">
+        Explore Lodges
+        <i class="fa-solid fa-arrow-right"></i>
+      </a>
+
+    </section>
+
+  </main>
+
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+  <footer class="site-footer">
+
+    <a href="index.html" class="footer-brand">
+      NEXUS<span>.</span>
+    </a>
+
+    <p>Helping students find accommodation around UNIPORT.</p>
+
+    <p class="copyright">
+      &copy; <span data-current-year></span> NEXUS. All rights reserved.
+    </p>
+
+  </footer>
+
+
+  <script src="property.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Sign in or create your Nexus account to find student accommodation around UNIPORT.">
+  <title>Sign In or Register | Nexus</title>
+  <link rel="stylesheet" href="auth.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="auth.js" defer></script>
+</head>
+<body>
+  <header class="auth-header">
+    <a class="brand" href="index.html" aria-label="Nexus home">
+      <span class="brand-mark">N</span>
+      <span>NEXUS</span>
+    </a>
+    <a class="back-link" href="index.html">← Back to home</a>
+  </header>
+
+  <main class="auth-layout">
+    <section class="welcome-panel">
+      <span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+      <h1>Find a place that feels like <span>home.</span></h1>
+      <p>Discover student accommodation around the University of Port Harcourt with Nexus.</p>
+
+      <div class="welcome-features">
+        <div class="feature">
+          <span class="feature-icon">⌂</span>
+          <div>
+            <strong>Explore accommodation</strong>
+            <p>Discover student lodges and compare your options.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">✓</span>
+          <div>
+            <strong>Make informed choices</strong>
+            <p>Find property information to help guide your decision.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <span class="feature-icon">↗</span>
+          <div>
+            <strong>One account, more possibilities</strong>
+            <p>Manage your accommodation journey in one place.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="mobile-brand">
+          <span class="brand-mark">N</span>
+          <span>NEXUS</span>
+        </div>
+
+        <div class="auth-heading">
+          <h2 id="form-title">Welcome back</h2>
+          <p id="form-description">Sign in to continue to your account.</p>
+        </div>
+
+        <div class="tab-list" role="tablist" aria-label="Account access">
+          <button class="tab active" id="signin-tab" type="button"
+            role="tab" aria-selected="true" aria-controls="auth-form"
+            data-mode="signin">Sign In</button>
+          <button class="tab" id="signup-tab" type="button"
+            role="tab" aria-selected="false" aria-controls="auth-form"
+            data-mode="signup">Create Account</button>
+        </div>
+
+        <div id="form-message" class="form-message" role="status"
+          aria-live="polite" hidden></div>
+
+        <form id="auth-form">
+          <div class="field" id="full-name-field">
+            <input id="full-name" name="fullName" type="text"
+              autocomplete="name" placeholder="Enter your full name"
+              minlength="2" hidden>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email"
+              autocomplete="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="password">Password</label>
+              <a id="forgot-link" href="reset-password.html">Forgot password?</a>
+            </div>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password"
+                autocomplete="current-password"
+                placeholder="Enter your password" minlength="8" required>
+              <button id="toggle-password" class="password-toggle"
+                type="button" aria-label="Show password">Show</button>
+            </div>
+            <small class="field-hint" id="password-hint" hidden>
+              Use at least 8 characters.
+            </small>
+          </div>
+<!-- ===== REFERRAL CODE - START ===== -->
+<div class="field" id="referral-field">
+  <input 
+    type="text" 
+    id="referralCode" 
+    name="referral_code" 
+    placeholder="Enter referral code if you have one"
+    autocomplete="off"
+  >
+  <small style="color:#888;">If someone invited you, paste their code here.</small>
+</div>
+<!-- ===== REFERRAL CODE - END ===== -->
+          <div class="field" id="role-field" hidden>
+            <label for="role">I want to join Nexus as a</label>
+            <select id="role" name="role">
+              <option value="student">Student</option>
+              <option value="landlord">Landlord</option>
+            </select>
+          </div>
+
+          <label class="terms-row" id="terms-row" hidden>
+            <input id="terms" type="checkbox">
+            <span>I agree to the Nexus terms and privacy policy.</span>
+          </label>
+
+          <button class="submit-button" id="submit-button" type="submit">
+            Sign In
+          </button>
+        </form>
+
+        <p class="switch-prompt" id="switch-prompt">
+          New to Nexus?
+          <button type="button" class="text-button" data-mode="signup">
+            Create an account
+          </button>
+        </p>
+
+        <p class="security-note">
+          Your account information should always be kept private and secure.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="auth-footer">
+    <p>© <span data-current-year></span> Nexus. Student accommodation made easier.</p>
+    <a href="index.html">Return to homepage</a>
+  </footer>
+</body>
+</html>

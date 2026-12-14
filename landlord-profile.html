@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="Manage your landlord profile on NEXUS.">
+    <title>Landlord Profile | NEXUS</title>
+
+    <link rel="stylesheet" href="landlord-profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="landlord-profile.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+        <span>NEXUS<span class="brand-dot">.</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="top-nav" id="topNav">
+        <a href="marketplace.html"><i class="fa-solid fa-magnifying-glass"></i> Explore lodges</a>
+        <a href="landlord-dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="auth.html" id="signOutLink"><i class="fa-solid fa-right-from-bracket"></i> Sign in</a>
+    </nav>
+</header>
+
+<div class="page-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-heading">LANDLORD MENU</div>
+
+        <a href="landlord-dashboard.html" class="sidebar-link">
+            <i class="fa-solid fa-chart-line"></i> Dashboard
+        </a>
+
+        <a href="add-property.html" class="sidebar-link">
+            <i class="fa-solid fa-circle-plus"></i> Add a property
+        </a>
+
+        <a href="landlord-profile.html" class="sidebar-link active">
+            <i class="fa-solid fa-user"></i> My profile
+        </a>
+
+        <a href="transactions.html" class="sidebar-link">
+            <i class="fa-solid fa-receipt"></i> Transactions
+        </a>
+
+        <a href="messages.html" class="sidebar-link">
+            <i class="fa-solid fa-message"></i> Messages
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Build trust</h3>
+                <p>Keep your profile accurate so students know who they are dealing with.</p>
+            </div>
+
+            <a href="marketplace.html" class="sidebar-link">
+                <i class="fa-solid fa-arrow-left"></i> Back to marketplace
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="breadcrumb">
+            <a href="landlord-dashboard.html">Dashboard</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>My profile</span>
+        </div>
+
+        <section class="page-heading">
+            <div>
+                <span class="eyebrow">ACCOUNT SETTINGS</span>
+                <h1>Landlord profile</h1>
+                <p>Manage your information and how you present yourself on NEXUS.</p>
+            </div>
+
+            <div class="heading-icon">
+                <i class="fa-solid fa-user-gear"></i>
+            </div>
+        </section>
+
+        <div class="notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+                <strong>Your profile is stored locally for now.</strong>
+                <p>Changes made here are saved in this browser. Account-wide syncing and secure contact verification will be connected when the NEXUS backend is configured.</p>
+            </div>
+        </div>
+
+        <section class="profile-overview card">
+            <div class="profile-cover"></div>
+
+            <div class="profile-overview-content">
+                <div class="avatar-wrap">
+                    <div class="avatar" id="avatarInitials">L</div>
+                    <label for="profilePhoto" class="avatar-edit" aria-label="Choose profile photo">
+                        <i class="fa-solid fa-camera"></i>
+                    </label>
+                    <input type="file" id="profilePhoto" accept="image/jpeg,image/png,image/webp" hidden>
+                </div>
+
+                <div class="overview-details">
+                    <h2 id="overviewName">Your name</h2>
+                    <p id="overviewEmail">Add your email address</p>
+                    <div class="profile-badges">
+                        <span class="badge badge-role"><i class="fa-solid fa-house-user"></i> Landlord</span>
+                        <span class="badge badge-unverified" id="verificationBadge">
+                            <i class="fa-solid fa-circle-exclamation"></i> Not verified
+                        </span>
+                    </div>
+                </div>
+
+                <div class="profile-completion">
+                    <div class="completion-header">
+                        <span>Profile completion</span>
+                        <strong id="completionPercent">0%</strong>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-bar" id="completionBar"></div>
+                    </div>
+                    <small>Complete your details to build a stronger profile.</small>
+                </div>
+            </div>
+        </section>
+
+        <form id="landlordProfileForm" novalidate>
+
+            <section class="card form-card">
+                <div class="section-heading">
+                    <div class="section-icon"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                        <h2>Personal information</h2>
+                        <p>Tell us the name and details you want associated with your profile.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full name <span>*</span></label>
+                        <input type="text" id="fullName" name="fullName" maxlength="100"
+                               autocomplete="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="displayName">Display name</label>
+                        <input type="text" id="displayName" name="displayName" maxlength="60"
+                               placeholder="Name shown on your profile">
+                        <small>You can use your name or your property business name.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address <span>*</span></label>
+                        <input type="email" id="email" name="email" maxlength="254"
+                               autocomplete="email" placeholder="you@example.com" required>
+                        <small>Changing this field does not change your login email.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" name="phone" maxlength="25"
+                               autocomplete="tel" placeholder="+234 800 000 0000">
+                        <small>Contact visibility and phone verification will be configured before launch.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessName">Business / agency name</label>
+                        <input type="text" id="businessName" name="businessName" maxlength="120"
+                               placeholder="Optional business name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="landlordType">I am a</label>
+                        <select id="landlordType" name="landlordType">
+                            <option value="property-owner">Property owner</option>
+                            <option value="agent">Real estate agent</option>
+                            <option value="property-manager">Property manager</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card form-card">
+                <div class="section-heading">
+                    <div class="section-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <h2>Location and introduction</h2>
+                        <p>Help students understand your service area and experience.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="serviceArea">Primary service area</label>
+                        <select id="serviceArea" name="serviceArea">
+                            <option value="">Select an area</option>
+                            <option value="Choba">Choba</option>
+                            <option value="Alakahia">Alakahia</option>
+                            <option value="Aluu">Aluu</option>
+                            <option value="Ozuoba">Ozuoba</option>
+                            <option value="Rumuokoro">Rumuokoro</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="yearsExperience">Years of experience</label>
+                        <select id="yearsExperience" name="yearsExperience">
+                            <option value="">Select experience</option>
+                            <option value="0">New to property letting</option>
+                            <option value="1-2">1–2 years</option>
+                            <option value="3-5">3–5 years</option>
+                            <option value="6-10">6–10 years</option>
+                            <option value="10+">More than 10 years</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="bio">About me</label>
+                        <textarea id="bio" name="bio" rows="5" maxlength="800"
+                                  placeholder="Introduce yourself, describe the areas you serve and explain how you help students find accommodation."></textarea>
+                        <div class="field-footer">
+                            <small>Keep it clear, professional and honest.</small>
+                            <small><span id="bioCount">0</span>/800</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card form-card">
+                <div class="section-heading">
+                    <div class="section-icon"><i class="fa-solid fa-lock"></i></div>
+                    <div>
+                        <h2>Privacy and preferences</h2>
+                        <p>Choose how profile details should be handled in this browser.</p>
+                    </div>
+                </div>
+
+                <div class="preference-list">
+                    <div class="preference-item">
+                        <div>
+                            <h3>Show my display name</h3>
+                            <p>Use your display name in your profile preview.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="showDisplayName" name="showDisplayName" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="preference-item">
+                        <div>
+                            <h3>Show my phone number on my profile</h3>
+                            <p>This preference is saved locally only. It does not publish your number online.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="showPhone" name="showPhone">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="preference-item">
+                        <div>
+                            <h3>Receive product updates</h3>
+                            <p>Preference for future NEXUS announcements.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="productUpdates" name="productUpdates">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="privacy-warning">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <p>Do not add passwords, bank PINs or other confidential information to your profile. Profile edits do not verify your identity.</p>
+                </div>
+            </section>
+
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-light" id="resetProfile">
+                    <i class="fa-solid fa-rotate-left"></i> Reset changes
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i> Save profile
+                </button>
+            </div>
+        </form>
+
+        <footer class="page-footer">
+            <p>&copy; <span id="currentYear"></span> NEXUS. Built to make student accommodation easier.</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

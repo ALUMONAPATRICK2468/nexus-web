@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+
+  <title>Notifications | NEXUS</title>
+  <meta name="description" content="Manage your NEXUS account notifications.">
+
+  <link rel="stylesheet" href="notifications.css">
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+      <span>NEXUS</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation" aria-expanded="false">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="top-navigation" id="topNavigation">
+      <a href="index.html">Home</a>
+      <a href="marketplace.html">Explore Lodges</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="auth.html" class="sign-in-link">Sign In</a>
+    </nav>
+  </header>
+
+  <div class="page-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar" id="userAvatar">N</div>
+        <div class="profile-text">
+          <strong id="userName">NEXUS Member</strong>
+          <span>Account overview</span>
+        </div>
+      </div>
+
+      <p class="sidebar-heading">MAIN MENU</p>
+
+      <nav class="sidebar-links">
+        <a href="dashboard.html">
+          <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+        <a href="marketplace.html">
+          <i class="fa-solid fa-building"></i> Explore Lodges
+        </a>
+        <a href="favorites.html">
+          <i class="fa-regular fa-heart"></i> Favorites
+        </a>
+        <a href="messages.html">
+          <i class="fa-regular fa-message"></i> Messages
+        </a>
+        <a href="notifications.html" class="active">
+          <i class="fa-regular fa-bell"></i> Notifications
+          <span class="nav-count" id="sidebarUnreadCount">0</span>
+        </a>
+      </nav>
+
+      <p class="sidebar-heading">MY ACCOUNT</p>
+
+      <nav class="sidebar-links">
+        <a href="student-profile.html">
+          <i class="fa-regular fa-user"></i> Student Profile
+        </a>
+        <a href="token-wallet.html">
+          <i class="fa-solid fa-wallet"></i> Token Wallet
+        </a>
+        <a href="nexus-rewards.html">
+          <i class="fa-solid fa-gift"></i> Nexus Rewards
+        </a>
+        <a href="referral-details.html">
+          <i class="fa-solid fa-user-plus"></i> Referrals
+        </a>
+        <a href="transactions.html">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button type="button" id="signOutButton">
+          <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <div>
+          <span class="eyebrow">STAY IN THE LOOP</span>
+          <h1>Notifications</h1>
+          <p>Keep track of important updates from your NEXUS account.</p>
+        </div>
+
+        <button type="button" class="primary-button" id="markAllRead">
+          <i class="fa-solid fa-check-double"></i>
+          Mark all as read
+        </button>
+      </section>
+
+      <section class="notification-summary">
+        <article class="summary-card">
+          <div class="summary-icon total-icon">
+            <i class="fa-regular fa-bell"></i>
+          </div>
+          <div>
+            <span>Total notifications</span>
+            <h2 id="totalCount">0</h2>
+          </div>
+        </article>
+
+        <article class="summary-card">
+          <div class="summary-icon unread-icon">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div>
+            <span>Unread</span>
+            <h2 id="unreadCount">0</h2>
+          </div>
+        </article>
+
+        <article class="summary-card">
+          <div class="summary-icon read-icon">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <div>
+            <span>Read</span>
+            <h2 id="readCount">0</h2>
+          </div>
+        </article>
+      </section>
+
+      <section class="notifications-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Your notifications</h2>
+            <p>Manage your account updates and reminders.</p>
+          </div>
+
+          <button type="button" class="text-button" id="clearRead">
+            Clear read notifications
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-tabs" role="group" aria-label="Filter notifications">
+            <button type="button" class="filter-tab active"
+                    data-filter="all" aria-pressed="true">
+              All <span id="allTabCount">0</span>
+            </button>
+
+            <button type="button" class="filter-tab"
+                    data-filter="unread" aria-pressed="false">
+              Unread <span id="unreadTabCount">0</span>
+            </button>
+
+            <button type="button" class="filter-tab"
+                    data-filter="read" aria-pressed="false">
+              Read
+            </button>
+          </div>
+
+          <select id="categoryFilter" aria-label="Filter by notification category">
+            <option value="all">All categories</option>
+            <option value="account">Account</option>
+            <option value="property">Property</option>
+            <option value="message">Messages</option>
+            <option value="finance">Finance</option>
+            <option value="system">System</option>
+          </select>
+        </div>
+
+        <div class="demo-notice">
+          <i class="fa-solid fa-circle-info"></i>
+          <p>
+            This page is ready for integration. Notifications will appear
+            here when the NEXUS notification database is connected.
+          </p>
+        </div>
+
+        <div class="notification-list" id="notificationList"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">
+            <i class="fa-regular fa-bell-slash"></i>
+          </div>
+          <h3 id="emptyTitle">You're all caught up</h3>
+          <p id="emptyMessage">
+            You don't have any notifications in this view.
+          </p>
+          <button type="button" class="secondary-button" id="showAll">
+            View all notifications
+          </button>
+        </div>
+
+        <div class="panel-footer">
+          <span id="listCount">No notifications available</span>
+          <span><i class="fa-solid fa-lock"></i> Account updates are private</span>
+        </div>
+      </section>
+
+      <section class="help-card">
+        <div class="help-icon">
+          <i class="fa-regular fa-circle-question"></i>
+        </div>
+        <div>
+          <h3>Missing an important update?</h3>
+          <p>
+            Once notifications are connected, account and property updates
+            will be stored and delivered through your NEXUS account.
+          </p>
+        </div>
+        <a href="messages.html" class="help-link">
+          Go to Messages <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </section>
+
+      <footer class="page-footer">
+        <p>&copy; <span id="currentYear"></span> NEXUS. Built for better student living.</p>
+        <span>UNIPORT Student Accommodation</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="notifications.js"></script>
+</body>
+</html>

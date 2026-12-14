@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Manage your accommodation listings on NEXUS.">
+  <title>Landlord Dashboard | NEXUS</title>
+  <link rel="stylesheet" href="landlord-dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <a href="index.html" class="brand">
+      <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+      <span>NEXUS<span class="brand-dot">.</span></span>
+    </a>
+
+    <div class="profile-card">
+      <div class="avatar" id="landlord-avatar">L</div>
+      <div class="profile-copy">
+        <strong id="landlord-name">Landlord Account</strong>
+        <span>Property Owner</span>
+      </div>
+    </div>
+
+    <p class="menu-label">MANAGEMENT</p>
+
+    <nav class="sidebar-nav">
+      <a href="landlord-dashboard.html" class="nav-item active">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="add-property.html" class="nav-item">
+        <i class="fa-solid fa-circle-plus"></i>
+        <span>Add Property</span>
+      </a>
+
+      <a href="landlord-profile.html" class="nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Landlord Profile</span>
+      </a>
+
+      <a href="messages.html" class="nav-item">
+        <i class="fa-regular fa-comments"></i>
+        <span>Messages</span>
+      </a>
+
+      <p class="menu-label secondary-label">ACCOUNT</p>
+
+      <a href="transactions.html" class="nav-item">
+        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+        <span>Transactions</span>
+      </a>
+
+      <a href="notifications.html" class="nav-item">
+        <i class="fa-regular fa-bell"></i>
+        <span>Notifications</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="help-box">
+        <i class="fa-solid fa-headset"></i>
+        <strong>Need assistance?</strong>
+        <p>Manage your listings and prepare your properties for students.</p>
+        <a href="index.html#contact">Visit NEXUS <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <button class="logout-btn" id="logout-btn" type="button">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+        <span>Sign Out</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="topbar-heading">
+        <span class="topbar-label">LANDLORD PORTAL</span>
+        <h1>Property Dashboard</h1>
+      </div>
+
+      <div class="topbar-actions">
+        <a href="notifications.html" class="icon-button" aria-label="Notifications">
+          <i class="fa-regular fa-bell"></i>
+        </a>
+
+        <a href="landlord-profile.html" class="user-link">
+          <span class="avatar small-avatar" id="topbar-avatar">L</span>
+          <span class="user-copy">
+            <strong id="topbar-name">Landlord</strong>
+            <small>My account</small>
+          </span>
+        </a>
+      </div>
+    </header>
+
+    <div class="dashboard-container">
+
+      <div class="preview-notice">
+        <i class="fa-solid fa-circle-info"></i>
+        <p><strong>Dashboard preview:</strong> Listing statistics below are illustrative until your landlord account and property records are connected to the live database.</p>
+      </div>
+
+      <section class="welcome-banner">
+        <div class="welcome-copy">
+          <span class="eyebrow">LANDLORD WORKSPACE</span>
+          <h2>Welcome, <span id="welcome-name">Landlord</span>!</h2>
+          <p>Manage your accommodation listings and prepare to connect with students searching for housing around UNIPORT.</p>
+
+          <a href="add-property.html" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i>
+            Add New Property
+          </a>
+        </div>
+
+        <div class="welcome-art" aria-hidden="true">
+          <div class="house-circle">
+            <i class="fa-solid fa-house-chimney-window"></i>
+          </div>
+          <span class="floating floating-key"><i class="fa-solid fa-key"></i></span>
+          <span class="floating floating-check"><i class="fa-solid fa-check"></i></span>
+          <span class="floating floating-star"><i class="fa-solid fa-star"></i></span>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Property statistics">
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon teal"><i class="fa-solid fa-house"></i></span>
+            <span class="stat-label-small">Portfolio</span>
+          </div>
+          <p>Total Properties</p>
+          <h3 id="total-properties">0</h3>
+          <span class="stat-footnote">Your listed properties</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon orange"><i class="fa-regular fa-clock"></i></span>
+            <span class="stat-label-small">Review</span>
+          </div>
+          <p>Pending Approval</p>
+          <h3 id="pending-properties">—</h3>
+          <span class="stat-footnote">Awaiting administrator review</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon green"><i class="fa-solid fa-circle-check"></i></span>
+            <span class="stat-label-small">Published</span>
+          </div>
+          <p>Approved Properties</p>
+          <h3 id="approved-properties">—</h3>
+          <span class="stat-footnote">Approved for marketplace display</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-top">
+            <span class="stat-icon purple"><i class="fa-solid fa-eye"></i></span>
+            <span class="stat-label-small">Engagement</span>
+          </div>
+          <p>Property Views</p>
+          <h3 id="property-views">—</h3>
+          <span class="stat-footnote">Live analytics not connected</span>
+        </article>
+
+      </section>
+
+      <div class="content-grid">
+
+        <section class="panel properties-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">YOUR PORTFOLIO</span>
+              <h2>My Properties</h2>
+              <p>Review your accommodation listings and their current status.</p>
+            </div>
+
+            <a href="add-property.html" class="btn btn-primary add-button">
+              <i class="fa-solid fa-plus"></i>
+              Add Property
+            </a>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>PROPERTY</th>
+                  <th>ANNUAL RENT</th>
+                  <th>STATUS</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+
+              <tbody id="properties-table-body">
+                <tr>
+                  <td colspan="4">
+                    <div class="table-empty">
+                      <span class="empty-icon"><i class="fa-solid fa-house"></i></span>
+                      <strong>No properties connected yet</strong>
+                      <p>Your live property listings will appear here after backend integration.</p>
+                      <a href="add-property.html">Prepare a property listing <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="table-disclaimer">Only properties approved through the NEXUS review process should appear as published marketplace listings.</p>
+        </section>
+
+        <section class="panel actions-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">GET STARTED</span>
+              <h2>Quick Actions</h2>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+
+            <a href="add-property.html" class="quick-action">
+              <span class="action-icon teal"><i class="fa-solid fa-circle-plus"></i></span>
+              <span class="action-copy">
+                <strong>Add a Property</strong>
+                <small>Prepare a new accommodation listing.</small>
+              </span>
+              <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="landlord-profile.html" class="quick-action">
+              <span class="action-icon purple"><i class="fa-regular fa-id-card"></i></span>
+              <span class="action-copy">
+                <strong>Update Your Profile</strong>
+                <small>Manage your landlord information.</small>
+              </span>
+              <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="messages.html" class="quick-action">
+              <span class="action-icon orange"><i class="fa-regular fa-comments"></i></span>
+              <span class="action-copy">
+                <strong>Messages</strong>
+                <small>Messaging will be connected to the backend.</small>
+              </span>
+              <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+
+            <a href="transactions.html" class="quick-action">
+              <span class="action-icon green"><i class="fa-solid fa-receipt"></i></span>
+              <span class="action-copy">
+                <strong>Transactions</strong>
+                <small>Review supported account activity.</small>
+              </span>
+              <i class="fa-solid fa-chevron-right arrow"></i>
+            </a>
+
+          </div>
+        </section>
+
+      </div>
+
+      <section class="guidance-panel">
+        <div class="guidance-icon"><i class="fa-solid fa-lightbulb"></i></div>
+        <div class="guidance-copy">
+          <span class="eyebrow">A BETTER LISTING STARTS HERE</span>
+          <h2>Prepare your property for students</h2>
+          <p>Provide accurate rent, location, photographs, facilities, and availability. Listings must go through the platform's review process before they can be published as approved properties.</p>
+        </div>
+        <a href="add-property.html" class="btn btn-outline">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+      </section>
+
+      <footer class="dashboard-footer">
+        <p>&copy; <span data-current-year></span> NEXUS. Built for a better student accommodation experience.</p>
+        <a href="marketplace.html">View Marketplace</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="landlord-dashboard.js"></script>
+</body>
+</html>

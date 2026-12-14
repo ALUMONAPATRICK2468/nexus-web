@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="Manage your student profile and accommodation preferences on NEXUS.">
+    <title>Student Profile | NEXUS</title>
+
+    <link rel="stylesheet" href="student-profile.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="student-profile.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+        <span>NEXUS<span class="brand-dot">.</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="top-nav" id="topNav">
+        <a href="marketplace.html"><i class="fa-solid fa-magnifying-glass"></i> Find accommodation</a>
+        <a href="dashboard.html"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+        <a href="auth.html" id="signOutLink"><i class="fa-solid fa-right-from-bracket"></i> Sign in</a>
+    </nav>
+</header>
+
+<div class="page-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-heading">STUDENT MENU</div>
+
+        <a href="dashboard.html" class="sidebar-link">
+            <i class="fa-solid fa-chart-line"></i> Dashboard
+        </a>
+
+        <a href="marketplace.html" class="sidebar-link">
+            <i class="fa-solid fa-magnifying-glass"></i> Find accommodation
+        </a>
+
+        <a href="favorites.html" class="sidebar-link">
+            <i class="fa-solid fa-heart"></i> My favorites
+        </a>
+
+        <a href="student-profile.html" class="sidebar-link active">
+            <i class="fa-solid fa-user"></i> My profile
+        </a>
+
+        <a href="token-wallet.html" class="sidebar-link">
+            <i class="fa-solid fa-wallet"></i> Token wallet
+        </a>
+
+        <a href="nexus-rewards.html" class="sidebar-link">
+            <i class="fa-solid fa-gift"></i> Nexus rewards
+        </a>
+
+        <a href="messages.html" class="sidebar-link">
+            <i class="fa-solid fa-message"></i> Messages
+        </a>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <div class="help-icon"><i class="fa-solid fa-house-circle-check"></i></div>
+                <h3>Find your place</h3>
+                <p>Explore accommodation options around UNIPORT.</p>
+                <a href="marketplace.html">Explore lodges <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="breadcrumb">
+            <a href="dashboard.html">Dashboard</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>My profile</span>
+        </div>
+
+        <section class="page-heading">
+            <div>
+                <span class="eyebrow">YOUR NEXUS ACCOUNT</span>
+                <h1>Student profile</h1>
+                <p>Manage your information and tell NEXUS what kind of accommodation you need.</p>
+            </div>
+
+            <div class="heading-icon">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+        </section>
+
+        <div class="notice">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+                <strong>Your privacy matters.</strong>
+                <p>Your profile edits are saved in this browser for now. Account syncing, verified student status, and secure server storage will be enabled after the NEXUS backend is connected.</p>
+            </div>
+        </div>
+
+        <section class="profile-overview card">
+            <div class="profile-cover"></div>
+
+            <div class="profile-overview-content">
+                <div class="avatar-wrap">
+                    <div class="avatar" id="avatarInitials">S</div>
+                    <label for="profilePhoto" class="avatar-edit" aria-label="Choose profile photo">
+                        <i class="fa-solid fa-camera"></i>
+                    </label>
+                    <input type="file" id="profilePhoto" accept="image/jpeg,image/png,image/webp" hidden>
+                </div>
+
+                <div class="overview-details">
+                    <h2 id="overviewName">Your name</h2>
+                    <p id="overviewEmail">Add your email address</p>
+
+                    <div class="profile-badges">
+                        <span class="badge badge-role">
+                            <i class="fa-solid fa-graduation-cap"></i> Student
+                        </span>
+
+                        <span class="badge badge-unverified" id="verificationBadge">
+                            <i class="fa-solid fa-circle-exclamation"></i> Not verified
+                        </span>
+                    </div>
+                </div>
+
+                <div class="profile-completion">
+                    <div class="completion-header">
+                        <span>Profile completion</span>
+                        <strong id="completionPercent">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar" id="completionBar"></div>
+                    </div>
+
+                    <small>Complete your details to personalize your accommodation search.</small>
+                </div>
+            </div>
+        </section>
+
+        <form id="studentProfileForm" novalidate>
+
+            <section class="card form-card">
+                <div class="section-heading">
+                    <div class="section-icon"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                        <h2>Personal information</h2>
+                        <p>Keep your basic account details accurate.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full name <span>*</span></label>
+                        <input type="text" id="fullName" name="fullName" maxlength="100"
+                               autocomplete="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="displayName">Display name</label>
+                        <input type="text" id="displayName" name="displayName" maxlength="60"
+                               placeholder="Name displayed on your profile">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address <span>*</span></label>
+                        <input type="email" id="email" name="email" maxlength="254"
+                               autocomplete="email" placeholder="you@example.com" required>
+                        <small>Editing this field does not change your login email.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" name="phone" maxlength="25"
+                               autocomplete="tel" placeholder="+234 800 000 0000">
+                        <small>Your number is not published by this form.</small>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card form-card">
+                <div class="section-heading">
+                    <div class="section-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div>
+                        <h2>University information</h2>
+                        <p>Help tailor the platform to your student accommodation needs.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="institution">Institution</label>
+                        <select id="institution" name="institution">
+                            <option value="University of Port Harcourt">University of Port Harcourt (UNIPORT)</option>
+                            <option value="Other">Other institution</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentLevel">Level of study</label>
+                        <select id="studentLevel" name="studentLevel">
+                            <option value="">Select your level</option>
+                            <option value="100">100 level</option>
+                            <option value="200">200 level</option>
+                            <option value="300">300 level</option>
+                            <option value="400">400 level</option>
+                            <option value="500">500 level</option>
+                            <option value="600">600 level or above</option>
+                            <option value="postgraduate">Postgraduate</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="faculty">Faculty / school</label>
+                        <input type="text" id="faculty" name="faculty" maxlength="100"
+                               placeholder="e.g. Faculty of Science">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input type="text" id="department" name="department" maxlength="100"
+                               placeholder="Enter your department">
+                    </div>
+                </div>
+
+                <div class="privacy-warning">
+                    <i class="fa-solid fa-lock"></i>
+                    <p>Only enter information you are comfortable storing in this browser. Student verification has not been implemented, and these fields do not prove enrollment.</p>
+                </div>
+            </section>
+
+            <section class="card form-card">
+                <div class="section-heading">
+                    <div class="section-icon"><i class="fa-solid fa-house"></i></div>
+                    <div>
+                        <h2>Accommodation preferences</h2>
+                        <p>Tell us what you are looking for around UNIPORT.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="preferredArea">Preferred area</label>
+                        <select id="preferredArea" name="preferredArea">
+                            <option value="">No preference</option>
+                            <option value="Choba">Choba</option>
+                            <option value="Alakahia">Alakahia</option>
+                            <option value="Aluu">Aluu</option>
+                            <option value="Ozuoba">Ozuoba</option>
+                            <option value="Rumuokoro">Rumuokoro</option>
+                            <option value="Other">Other area</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferredType">Accommodation type</label>
+                        <select id="preferredType" name="preferredType">
+                            <option value="">Any type</option>
+                            <option value="single-room">Single room</option>
+                            <option value="self-contained">Self-contained</option>
+                            <option value="shared-apartment">Shared apartment</option>
+                            <option value="one-bedroom">One-bedroom apartment</option>
+                            <option value="two-bedroom">Two-bedroom apartment</option>
+                            <option value="hostel">Hostel accommodation</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="minBudget">Minimum annual budget (₦)</label>
+                        <input type="number" id="minBudget" name="minBudget"
+                               min="0" max="1000000000" step="1" placeholder="100000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxBudget">Maximum annual budget (₦)</label>
+                        <input type="number" id="maxBudget" name="maxBudget"
+                               min="0" max="1000000000" step="1" placeholder="300000">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="moveInDate">Preferred move-in date</label>
+                        <input type="date" id="moveInDate" name="moveInDate">
+                    </div>
+                </div>
+
+                <div class="subsection-heading">
+                    <h3>What matters most to you?</h3>
+                    <p>Select the facilities you would prefer in your accommodation.</p>
+                </div>
+
+                <div class="amenities-grid">
+                    <label class="amenity-option">
+                        <input type="checkbox" name="preferredAmenities" value="Water supply">
+                        <span><i class="fa-solid fa-droplet"></i> Water supply</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="preferredAmenities" value="Reliable electricity">
+                        <span><i class="fa-solid fa-bolt"></i> Electricity</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="preferredAmenities" value="Private bathroom">
+                        <span><i class="fa-solid fa-shower"></i> Private bathroom</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="preferredAmenities" value="Security">
+                        <span><i class="fa-solid fa-shield-halved"></i> Security</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="preferredAmenities" value="Internet access">
+                        <span><i class="fa-solid fa-wifi"></i> Internet access</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="preferredAmenities" value="Kitchen">
+                        <span><i class="fa-solid fa-utensils"></i> Kitchen</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="preferredAmenities" value="Parking">
+                        <span><i class="fa-solid fa-car"></i> Parking</span>
+                    </label>
+
+                    <label class="amenity-option">
+                        <input type="checkbox" name="preferredAmenities" value="Good road access">
+                        <span><i class="fa-solid fa-road"></i> Good road access</span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="card form-card">
+                <div class="section-heading">
+                    <div class="section-icon"><i class="fa-solid fa-sliders"></i></div>
+                    <div>
+                        <h2>Profile and notification preferences</h2>
+                        <p>Control your local profile preview and future notification preferences.</p>
+                    </div>
+                </div>
+
+                <div class="preference-list">
+                    <div class="preference-item">
+                        <div>
+                            <h3>Show my display name</h3>
+                            <p>Use your chosen display name in your profile preview.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="showDisplayName" name="showDisplayName" checked>
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="preference-item">
+                        <div>
+                            <h3>Receive accommodation updates</h3>
+                            <p>Preference for future updates about matching accommodation.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="accommodationUpdates" name="accommodationUpdates">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="preference-item">
+                        <div>
+                            <h3>Receive NEXUS product news</h3>
+                            <p>Preference for future product announcements.</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="productUpdates" name="productUpdates">
+                            <span class="switch-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <div class="form-feedback" id="formFeedback" role="status" aria-live="polite"></div>
+
+            <div class="form-actions">
+                <button type="button" class="btn btn-light" id="resetProfile">
+                    <i class="fa-solid fa-rotate-left"></i> Reset changes
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fa-solid fa-floppy-disk"></i> Save profile
+                </button>
+            </div>
+        </form>
+
+        <footer class="page-footer">
+            <p>&copy; <span id="currentYear"></span> NEXUS. Built to make student accommodation easier.</p>
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

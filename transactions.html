@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+
+  <title>Transactions | NEXUS</title>
+  <meta
+    name="description"
+    content="Review NEXUS token purchases, payments, refunds, and token activity."
+  >
+
+  
+  <link rel="stylesheet" href="transactions.css">
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+  <script src="transactions.js" defer></script>
+</head>
+
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+
+    <a href="index.html" class="brand" aria-label="NEXUS Home">
+      <span class="brand-icon">
+        <i class="fa-solid fa-house-chimney"></i>
+      </span>
+      <span>NEXUS</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="topNavigation"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="top-navigation" id="topNavigation">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="marketplace.html">Explore Lodges</a>
+      <a href="token-wallet.html">Token Wallet</a>
+      <a href="notifications.html">Notifications</a>
+      <a href="auth.html" class="sign-in-link">Sign In</a>
+    </nav>
+
+  </header>
+
+  <div class="page-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-profile">
+        <div class="avatar" id="userAvatar">N</div>
+
+        <div class="profile-details">
+          <strong id="userName">NEXUS Member</strong>
+          <span>Account overview</span>
+        </div>
+      </div>
+
+      <p class="sidebar-heading">MENU</p>
+
+      <nav class="sidebar-links" aria-label="Main navigation">
+
+        <a href="dashboard.html">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="marketplace.html">
+          <i class="fa-solid fa-building"></i>
+          <span>Explore Lodges</span>
+        </a>
+
+        <a href="favorites.html">
+          <i class="fa-regular fa-heart"></i>
+          <span>Favorites</span>
+        </a>
+
+        <a href="messages.html">
+          <i class="fa-regular fa-message"></i>
+          <span>Messages</span>
+        </a>
+
+        <a href="notifications.html">
+          <i class="fa-regular fa-bell"></i>
+          <span>Notifications</span>
+        </a>
+
+      </nav>
+
+      <p class="sidebar-heading">FINANCES</p>
+
+      <nav class="sidebar-links" aria-label="Financial navigation">
+
+        <a href="token-wallet.html">
+          <i class="fa-solid fa-wallet"></i>
+          <span>Token Wallet</span>
+        </a>
+
+        <a href="nexus-rewards.html">
+          <i class="fa-solid fa-gift"></i>
+          <span>NEXUS Rewards</span>
+        </a>
+
+        <a href="referral-details.html">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Referrals</span>
+        </a>
+
+        <a href="transactions.html" class="active" aria-current="page">
+          <i class="fa-solid fa-arrow-right-arrow-left"></i>
+          <span>Transactions</span>
+        </a>
+
+      </nav>
+
+      <div class="sidebar-bottom">
+
+        <a href="student-profile.html">
+          <i class="fa-regular fa-user"></i>
+          <span>My Profile</span>
+        </a>
+
+        <button type="button" id="signOutButton">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </button>
+
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <div class="page-heading">
+
+        <div>
+          <span class="eyebrow">ACCOUNT &amp; FINANCES</span>
+          <h1>Transactions</h1>
+
+          <p>
+            Track your token purchases, payments, refunds, and account activity.
+          </p>
+        </div>
+
+        <a href="token-wallet.html" class="primary-button">
+          <i class="fa-solid fa-wallet"></i>
+          <span>View Wallet</span>
+        </a>
+
+      </div>
+
+      <!-- BACKEND NOTICE -->
+      <section class="notice-card" aria-live="polite">
+
+        <div class="notice-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <div class="notice-content">
+          <strong>Your financial records matter</strong>
+
+          <p id="backendNotice">
+            Transaction information will appear here when the secure payment
+            verification and database systems are connected. No sample
+            transactions are presented as real financial records.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- SUMMARY -->
+      <section class="summary-grid" aria-label="Transaction summary">
+
+        <article class="summary-card">
+
+          <div class="summary-top">
+            <span>Total Transactions</span>
+
+            <span class="summary-icon teal">
+              <i class="fa-solid fa-receipt"></i>
+            </span>
+          </div>
+
+          <h2 id="totalPayments">—</h2>
+          <p>Verified transaction records</p>
+
+        </article>
+
+        <article class="summary-card">
+
+          <div class="summary-top">
+            <span>Successful Payments</span>
+
+            <span class="summary-icon green">
+              <i class="fa-solid fa-circle-check"></i>
+            </span>
+          </div>
+
+          <h2 id="successfulPayments">—</h2>
+          <p>Confirmed payment records</p>
+
+        </article>
+
+        <article class="summary-card">
+
+          <div class="summary-top">
+            <span>Pending Payments</span>
+
+            <span class="summary-icon orange">
+              <i class="fa-solid fa-clock"></i>
+            </span>
+          </div>
+
+          <h2 id="pendingPayments">—</h2>
+          <p>Awaiting final verification</p>
+
+        </article>
+
+        <article class="summary-card">
+
+          <div class="summary-top">
+            <span>Refunds</span>
+
+            <span class="summary-icon purple">
+              <i class="fa-solid fa-rotate-left"></i>
+            </span>
+          </div>
+
+          <h2 id="totalRefunds">—</h2>
+          <p>Recorded refund transactions</p>
+
+        </article>
+
+      </section>
+
+      <!-- TRANSACTION HISTORY -->
+      <section class="transactions-panel">
+
+        <div class="panel-heading">
+
+          <div>
+            <span class="section-label">YOUR ACCOUNT ACTIVITY</span>
+            <h2>Transaction History</h2>
+
+            <p>
+              Search and filter your available transaction records.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            class="secondary-button"
+            id="resetFilters"
+          >
+            <i class="fa-solid fa-rotate-left"></i>
+            Reset Filters
+          </button>
+
+        </div>
+
+        <!-- FILTERS -->
+        <div class="filters">
+
+          <label class="search-box" for="transactionSearch">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+              type="search"
+              id="transactionSearch"
+              placeholder="Search ID or description"
+              autocomplete="off"
+            >
+          </label>
+
+          <label class="sr-only" for="typeFilter">
+            Filter by transaction type
+          </label>
+
+          <select id="typeFilter">
+            <option value="all">All activity</option>
+            <option value="payment">Payments</option>
+            <option value="refund">Refunds</option>
+            <option value="token">Token activity</option>
+          </select>
+
+          <label class="sr-only" for="statusFilter">
+            Filter by status
+          </label>
+
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="successful">Successful</option>
+            <option value="pending">Pending</option>
+            <option value="failed">Failed</option>
+          </select>
+
+          <label class="sr-only" for="dateFilter">
+            Sort transactions by date
+          </label>
+
+          <select id="dateFilter">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+          </select>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-wrapper">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th scope="col">TRANSACTION</th>
+                <th scope="col">TYPE</th>
+                <th scope="col">DATE</th>
+                <th scope="col">AMOUNT</th>
+                <th scope="col">STATUS</th>
+                <th scope="col">REFERENCE</th>
+              </tr>
+            </thead>
+
+            <tbody id="transactionTableBody">
+
+              <tr>
+                <td colspan="6" class="loading-cell">
+                  <i class="fa-solid fa-circle-info"></i>
+                  <span>Checking available transaction records...</span>
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div class="empty-state" id="emptyState" hidden>
+
+          <div class="empty-icon">
+            <i class="fa-solid fa-receipt"></i>
+          </div>
+
+          <h3 id="emptyTitle">No transactions available</h3>
+
+          <p id="emptyMessage">
+            Verified transaction records will appear here when the secure
+            backend is available.
+          </p>
+
+          <a href="token-wallet.html" class="primary-button">
+            <i class="fa-solid fa-wallet"></i>
+            Open Token Wallet
+          </a>
+
+        </div>
+
+        <!-- TABLE FOOTER -->
+        <div class="table-footer">
+
+          <span id="resultCount">
+            No verified records available
+          </span>
+
+          <span class="secure-label">
+            <i class="fa-solid fa-lock"></i>
+            Protected financial records
+          </span>
+
+        </div>
+
+      </section>
+
+      <!-- TOKEN ACTIVITY INFORMATION -->
+      <section class="token-activity-card">
+
+        <div class="token-activity-icon">
+          <i class="fa-solid fa-coins"></i>
+        </div>
+
+        <div class="token-activity-content">
+
+          <span class="section-label">NEXUS TOKEN ACTIVITY</span>
+
+          <h2>Keep track of your token usage</h2>
+
+          <p>
+            Use your wallet to review token purchases and your available
+            balance. Property access records should be confirmed by the
+            secure backend before being treated as completed transactions.
+          </p>
+
+          <a href="token-wallet.html" class="text-link">
+            Go to Token Wallet
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- SUPPORT -->
+      <section class="help-card">
+
+        <div class="help-icon">
+          <i class="fa-regular fa-circle-question"></i>
+        </div>
+
+        <div class="help-content">
+          <h3>Need help with a payment?</h3>
+
+          <p>
+            If a payment requires investigation, use the available support
+            channel when it has been configured.
+          </p>
+        </div>
+
+        <a href="messages.html" class="help-link">
+          Go to Messages
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="page-footer">
+
+        <p>
+          &copy; <span id="currentYear"></span> NEXUS.
+          Built for better student living.
+        </p>
+
+        <span>UNIPORT Student Accommodation</span>
+
+      </footer>
+
+    </main>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102a43">
+  <meta name="description" content="Communicate with students and landlords through NEXUS messaging.">
+  <title>Messages | NEXUS</title>
+
+  <link rel="stylesheet" href="messages.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-house"></i></span>
+        <span>NEXUS<span class="brand-dot">.</span></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+
+      <nav class="side-nav">
+        <a href="dashboard.html"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+        <a href="marketplace.html"><i class="fa-solid fa-magnifying-glass"></i> Explore Lodges</a>
+        <a href="favorites.html"><i class="fa-regular fa-heart"></i> Favorites</a>
+        <a href="student-profile.html"><i class="fa-regular fa-user"></i> My Profile</a>
+
+        <div class="sidebar-label secondary-label">MY NEXUS</div>
+
+        <a href="token-wallet.html"><i class="fa-solid fa-wallet"></i> Token Wallet</a>
+        <a href="nexus-rewards.html"><i class="fa-solid fa-gift"></i> Nexus Rewards</a>
+        <a href="referral-details.html"><i class="fa-solid fa-users"></i> Referrals</a>
+        <a href="transactions.html"><i class="fa-solid fa-receipt"></i> Transactions</a>
+        <a href="notifications.html"><i class="fa-regular fa-bell"></i> Notifications</a>
+        <a href="messages.html" class="active"><i class="fa-regular fa-comments"></i> Messages</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon"><i class="fa-solid fa-headset"></i></div>
+          <strong>Need assistance?</strong>
+          <p>We're here to help you navigate NEXUS.</p>
+          <a href="mailto:support@nexus.example">Contact support <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <button class="sidebar-logout" id="signOutBtn" type="button">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          Sign out
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="breadcrumb">
+          <span>Workspace</span>
+          <i class="fa-solid fa-chevron-right"></i>
+          <strong>Messages</strong>
+        </div>
+
+        <div class="topbar-right">
+          <a href="notifications.html" class="icon-button" aria-label="Notifications">
+            <i class="fa-regular fa-bell"></i>
+          </a>
+          <a href="student-profile.html" class="user-mini" aria-label="My profile">
+            <span class="user-avatar" id="topAvatar">N</span>
+            <span class="user-mini-text">
+              <strong id="topUserName">NEXUS User</strong>
+              <small>My account</small>
+            </span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </a>
+        </div>
+      </header>
+
+      <section class="page-heading">
+        <div>
+          <span class="eyebrow"><i class="fa-regular fa-comments"></i> COMMUNICATION CENTER</span>
+          <h1>Messages</h1>
+          <p>Keep your accommodation conversations organized in one place.</p>
+        </div>
+
+        <a href="marketplace.html" class="btn btn-primary">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          Explore lodges
+        </a>
+      </section>
+
+      <div class="backend-notice">
+        <span class="notice-icon"><i class="fa-solid fa-shield-halved"></i></span>
+        <div>
+          <strong>Your conversations belong to you.</strong>
+          <p>Secure messaging will become available when the NEXUS messaging database and access permissions are configured.</p>
+        </div>
+      </div>
+
+      <section class="messages-layout" aria-label="Messages workspace">
+
+        <aside class="conversation-panel">
+          <div class="conversation-header">
+            <div>
+              <h2>Conversations</h2>
+              <span class="conversation-count" id="conversationCount">0 conversations</span>
+            </div>
+            <button class="small-icon-button" id="refreshBtn" type="button" aria-label="Refresh conversations" title="Refresh">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+          </div>
+
+          <label class="conversation-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="conversationSearch" placeholder="Search conversations..." autocomplete="off">
+          </label>
+
+          <div class="conversation-filters" role="group" aria-label="Conversation filters">
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="unread">Unread</button>
+          </div>
+
+          <div class="conversation-list" id="conversationList">
+            <div class="conversation-empty">
+              <span class="empty-icon"><i class="fa-regular fa-comments"></i></span>
+              <h3>No conversations yet</h3>
+              <p>Your student and landlord conversations will appear here when messaging is connected.</p>
+              <a href="marketplace.html">Find accommodation <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="conversation-footer">
+            <i class="fa-solid fa-lock"></i>
+            Private conversations require an authenticated account.
+          </div>
+        </aside>
+
+        <section class="chat-panel" aria-label="Selected conversation">
+          <div class="chat-header">
+            <div class="chat-header-person">
+              <div class="chat-avatar"><i class="fa-regular fa-comments"></i></div>
+              <div>
+                <h2 id="chatTitle">Your messages</h2>
+                <p id="chatSubtitle">Select a conversation to get started</p>
+              </div>
+            </div>
+            <button class="small-icon-button" type="button" aria-label="More conversation options" id="chatOptionsBtn" disabled>
+              <i class="fa-solid fa-ellipsis-vertical"></i>
+            </button>
+          </div>
+
+          <div class="chat-body" id="chatBody">
+            <div class="chat-welcome">
+              <div class="welcome-illustration">
+                <span class="illustration-circle circle-one"></span>
+                <span class="illustration-circle circle-two"></span>
+                <div class="illustration-chat"><i class="fa-regular fa-comments"></i></div>
+                <span class="illustration-spark spark-one">✦</span>
+                <span class="illustration-spark spark-two">✧</span>
+              </div>
+
+              <h2>A better way to connect.</h2>
+              <p>Ask questions about a lodge, clarify rental details, and communicate with the people who matter to your accommodation search.</p>
+
+              <div class="welcome-features">
+                <span><i class="fa-solid fa-check"></i> Organized conversations</span>
+                <span><i class="fa-solid fa-check"></i> Accommodation enquiries</span>
+                <span><i class="fa-solid fa-check"></i> Account-based access</span>
+              </div>
+
+              <a href="marketplace.html" class="btn btn-primary">
+                Browse accommodation
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+
+          <form class="message-composer" id="messageForm">
+            <label class="composer-input-wrap" for="messageInput">
+              <textarea id="messageInput" rows="1" maxlength="2000" placeholder="Messaging is not connected yet..." disabled></textarea>
+            </label>
+
+            <div class="composer-bottom">
+              <span><i class="fa-solid fa-lock"></i> Messaging will activate after backend setup.</span>
+              <button class="send-button" type="submit" disabled>
+                <span>Send</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </form>
+        </section>
+      </section>
+
+      <footer class="page-footer">
+        <span>© <span data-current-year></span> NEXUS. Find your place.</span>
+        <span>Built for the UNIPORT student community.</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="messages.js"></script>
+</body>
+</html>

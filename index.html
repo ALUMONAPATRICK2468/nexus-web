@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#102a43">
+    <meta name="description" content="Find student accommodation around the University of Port Harcourt with Nexus. Discover lodges, compare prices and explore accommodation options.">
+
+    <title>Nexus | Student Accommodation Made Easier</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+<!-- ===== MENU START - PUBLIC ONLY ===== -->
+<button class="menu-btn" id="menuBtn">☰</button>
+
+<div class="side-menu" id="sideMenu">
+  <button class="close-btn" id="closeBtn">✕</button>
+  <h3>NEXUS</h3>
+
+  <!-- PUBLIC -->
+  <p class="menu-title">MENU</p>
+  <a href="index.html">🏠 Home</a>
+  <a href="marketplace.html">🛒 Marketplace</a>
+  <a href="index.html#how-it-works">⚙️ How It Works</a>
+
+  <!-- ACCOUNT -->
+  <p class="menu-title">ACCOUNT</p>
+  <a href="auth.html">👤 Login / Create Account</a>
+</div>
+<!-- ===== MENU END ===== -->
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="index.html" class="brand" aria-label="Nexus homepage">
+                <span class="brand-mark">N</span>
+                <span class="brand-name">nexus<span class="brand-period">.</span></span>
+            </a>
+
+            <button
+                class="menu-toggle"
+                id="menuToggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="mainNavigation"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="main-navigation" id="mainNavigation">
+
+                <a href="index.html" class="nav-link active">Home</a>
+
+                <a href="marketplace.html" class="nav-link">
+                    Find accommodation
+                </a>
+
+                <a href="#how-it-works" class="nav-link">
+                    How it works
+                </a>
+
+                <div class="mobile-auth-links">
+
+                    <a href="auth.html?mode=login" class="button button-outline">
+                        Log in
+                    </a>
+
+                    <a href="auth.html?mode=register" class="button button-primary">
+                        Get started
+                    </a>
+
+                </div>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <a href="auth.html?mode=login" class="login-link">
+                    Log in
+                </a>
+
+                <a href="auth.html?mode=register" class="button button-primary header-cta">
+                    Get started
+                </a>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <section class="hero-section">
+
+            <div class="hero-decoration hero-decoration-one"></div>
+            <div class="hero-decoration hero-decoration-two"></div>
+
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        <span class="eyebrow-dot"></span>
+                        YOUR NEXT HOME STARTS HERE
+                    </div>
+
+                    <h1>
+                        Find your place.
+                        <span>Focus on your future.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Discover student accommodation around the University
+                        of Port Harcourt. Explore your options and find a
+                        place that feels right for you.
+                    </p>
+
+                    <form class="hero-search" id="heroSearchForm">
+
+                        <div class="search-input-group">
+
+                            <span class="search-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                                    <path d="m16 16 4.5 4.5"></path>
+                                </svg>
+                            </span>
+
+                            <div class="search-field">
+
+                                <label for="heroLocation">
+                                    Where do you want to stay?
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="heroLocation"
+                                    name="location"
+                                    placeholder="Enter a location or area"
+                                    autocomplete="off"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="button button-primary search-button">
+                            Find accommodation
+                            <span aria-hidden="true">→</span>
+                        </button>
+
+                    </form>
+
+                    <p class="search-note">
+                        <span class="check-icon">✓</span>
+                        Explore accommodation options around UNIPORT.
+                    </p>
+
+                    <div class="hero-trust">
+
+                        <div class="trust-avatars" aria-hidden="true">
+                            <span>N</span>
+                            <span>U</span>
+                            <span>+</span>
+                        </div>
+
+                        <p>
+                            <strong>Built for student living</strong>
+                            <span>A simpler way to explore your options.</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HERO IMAGE -->
+
+                <div class="hero-visual">
+
+                    <div class="hero-image-main">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1100&q=85"
+                            alt="Bright, modern and comfortable living space"
+                            fetchpriority="high"
+                        >
+
+                        <div class="image-label">
+
+                            <span class="image-label-icon">⌂</span>
+
+                            <div>
+                                <strong>Your next chapter</strong>
+                                <span>Starts with finding home.</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card floating-card-top">
+
+                        <span class="floating-icon">⌕</span>
+
+                        <div>
+                            <strong>Search with purpose</strong>
+                            <span>Explore available options</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="floating-card floating-card-bottom">
+
+                        <span class="floating-icon floating-icon-green">✓</span>
+
+                        <div>
+                            <strong>Make informed choices</strong>
+                            <span>Review listing information</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= INTRODUCTION STRIP ================= -->
+
+        <section class="benefits-strip">
+
+            <div class="container benefits-grid">
+
+                <div class="benefit-item">
+
+                    <span class="benefit-icon">⌕</span>
+
+                    <div>
+                        <strong>Explore accommodation</strong>
+                        <p>Discover places to consider.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="benefit-item">
+
+                    <span class="benefit-icon">₦</span>
+
+                    <div>
+                        <strong>Compare your options</strong>
+                        <p>Review listed prices and details.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="benefit-item">
+
+                    <span class="benefit-icon">✓</span>
+
+                    <div>
+                        <strong>Choose with confidence</strong>
+                        <p>Review information before deciding.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FEATURED PROPERTIES ================= -->
+
+        <section class="section properties-section" id="featured-properties">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <span class="section-kicker">FIND YOUR SPACE</span>
+
+                        <h2>
+                            Your next place
+                            <span>could be here.</span>
+                        </h2>
+
+                        <p>
+                            Explore accommodation options and find a space
+                            that fits your needs and budget.
+                        </p>
+
+                    </div>
+
+                    <a href="marketplace.html" class="text-link">
+                        Explore accommodation
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+
+                <div class="property-grid" id="featuredPropertyGrid">
+
+                    <!-- PROPERTY CARD 1 -->
+
+                    <article class="property-card">
+
+                        <a
+                            href="marketplace.html"
+                            class="property-image-link"
+                            aria-label="Explore accommodation listings"
+                        >
+
+                            <div class="property-image">
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+                                    alt="Modern residential property"
+                                    loading="lazy"
+                                >
+
+                                <span class="property-badge">
+                                    Explore listings
+                                </span>
+
+                            </div>
+
+                        </a>
+
+
+                        <div class="property-content">
+
+                            <div class="property-location">
+                                <span>⌖</span>
+                                <span>University of Port Harcourt area</span>
+                            </div>
+
+                            <h3>
+                                Find accommodation that fits your needs
+                            </h3>
+
+                            <p class="property-description">
+                                Browse listings to explore available property
+                                types, facilities and prices.
+                            </p>
+
+                            <div class="property-divider"></div>
+
+                            <a href="marketplace.html" class="property-action">
+                                Explore properties
+                                <span>→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROPERTY CARD 2 -->
+
+                    <article class="property-card">
+
+                        <a
+                            href="marketplace.html"
+                            class="property-image-link"
+                            aria-label="Browse accommodation options"
+                        >
+
+                            <div class="property-image">
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80"
+                                    alt="Comfortable contemporary home interior"
+                                    loading="lazy"
+                                >
+
+                                <span class="property-badge property-badge-light">
+                                    Compare options
+                                </span>
+
+                            </div>
+
+                        </a>
+
+
+                        <div class="property-content">
+
+                            <div class="property-location">
+                                <span>⌖</span>
+                                <span>Student accommodation</span>
+                            </div>
+
+                            <h3>
+                                Compare spaces before making a decision
+                            </h3>
+
+                            <p class="property-description">
+                                Review property information and compare
+                                the options available on Nexus.
+                            </p>
+
+                            <div class="property-divider"></div>
+
+                            <a href="marketplace.html" class="property-action">
+                                Browse accommodation
+                                <span>→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- PROPERTY CARD 3 -->
+
+                    <article class="property-card">
+
+                        <a
+                            href="marketplace.html"
+                            class="property-image-link"
+                            aria-label="Discover student accommodation"
+                        >
+
+                            <div class="property-image">
+
+                                <img
+                                    src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80"
+                                    alt="Residential house exterior"
+                                    loading="lazy"
+                                >
+
+                                <span class="property-badge">
+                                    Start exploring
+                                </span>
+
+                            </div>
+
+                        </a>
+
+
+                        <div class="property-content">
+
+                            <div class="property-location">
+                                <span>⌖</span>
+                                <span>Accommodation search</span>
+                            </div>
+
+                            <h3>
+                                Take the first step towards your next home
+                            </h3>
+
+                            <p class="property-description">
+                                Start exploring accommodation that may suit
+                                your student lifestyle.
+                            </p>
+
+                            <div class="property-divider"></div>
+
+                            <a href="marketplace.html" class="property-action">
+                                Find your next home
+                                <span>→</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+
+                <div class="properties-bottom">
+
+                    <p>
+                        Looking for something specific?
+                        <strong>Explore the marketplace.</strong>
+                    </p>
+
+                    <a href="marketplace.html" class="button button-outline">
+                        View accommodation
+                        <span aria-hidden="true">→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HOW NEXUS WORKS ================= -->
+
+        <section class="section how-section" id="how-it-works">
+
+            <div class="container">
+
+                <div class="centered-heading">
+
+                    <span class="section-kicker">SIMPLE BY DESIGN</span>
+
+                    <h2>
+                        Finding accommodation,
+                        <span>made easier.</span>
+                    </h2>
+
+                    <p>
+                        Nexus is designed to help students move from
+                        searching for a place to making an informed choice.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+
+                        <div class="step-number">01</div>
+
+                        <div class="step-icon">⌕</div>
+
+                        <h3>Explore</h3>
+
+                        <p>
+                            Browse accommodation listings around the
+                            University of Port Harcourt.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card">
+
+                        <div class="step-number">02</div>
+
+                        <div class="step-icon">▤</div>
+
+                        <h3>Compare</h3>
+
+                        <p>
+                            Review prices, facilities, locations and
+                            available property information.
+                        </p>
+
+                    </article>
+
+
+                    <article class="step-card">
+
+                        <div class="step-number">03</div>
+
+                        <div class="step-icon">✓</div>
+
+                        <h3>Make your choice</h3>
+
+                        <p>
+                            Use the information provided to decide which
+                            accommodation is right for you.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= STUDENT CALL TO ACTION ================= -->
+
+        <section class="student-cta-section">
+
+            <div class="container">
+
+                <div class="student-cta-card">
+
+                    <div class="student-cta-content">
+
+                        <span class="section-kicker">
+                            YOUR STUDENT JOURNEY
+                        </span>
+
+                        <h2>
+                            A better search
+                            <span>starts here.</span>
+                        </h2>
+
+                        <p>
+                            Create your Nexus account to get ready to explore
+                            accommodation and access student features as
+                            they become available.
+                        </p>
+
+                        <div class="cta-actions">
+
+                            <a
+                                href="auth.html?mode=register"
+                                class="button button-primary"
+                            >
+                                Create an account
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                            <a href="marketplace.html" class="button button-outline">
+                                Explore accommodation
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="student-cta-visual">
+
+                        <div class="cta-circle cta-circle-one"></div>
+                        <div class="cta-circle cta-circle-two"></div>
+
+                        <div class="cta-house-icon" aria-hidden="true">
+
+                            <svg viewBox="0 0 120 120" fill="none">
+
+                                <path
+                                    d="M15 55 60 17 105 55"
+                                    stroke="currentColor"
+                                    stroke-width="6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                                <path
+                                    d="M27 49V101H93V49"
+                                    stroke="currentColor"
+                                    stroke-width="6"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                />
+
+                                <path
+                                    d="M49 101V72H71V101"
+                                    stroke="currentColor"
+                                    stroke-width="6"
+                                    stroke-linejoin="round"
+                                />
+
+                            </svg>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+  <script>
+  const menuBtn = document.getElementById('menuBtn');
+  const sideMenu = document.getElementById('sideMenu');
+  const closeBtn = document.getElementById('closeBtn');
+
+  menuBtn.addEventListener('click', function() {
+    sideMenu.classList.add('open');
+  });
+
+  closeBtn.addEventListener('click', function() {
+    sideMenu.classList.remove('open');
+  });
+    </script>
+
+</body>
+</html>
